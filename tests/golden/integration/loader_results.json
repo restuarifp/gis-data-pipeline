@@ -1,0 +1,561 @@
+{
+ "01_A1_capil_juli": {
+  "kantor": "A1",
+  "masalah": [
+   {
+    "file": "data.xlsx",
+    "galat": false,
+    "jenis": "kolom_tambahan",
+    "kolom": "Nama Lengkap, Catatan Petugas",
+    "sheet": "DATA"
+   },
+   {
+    "file": "data.xlsx",
+    "galat": false,
+    "jenis": "formula_tanpa_hasil",
+    "jumlah": 10,
+    "kolom": "Usia_Lahir",
+    "sel": "AA2",
+    "sel_akhir": "AA11",
+    "sheet": "DATA"
+   },
+   {
+    "file": "data.xlsx",
+    "galat": false,
+    "jenis": "sheet_tak_dikenal",
+    "sheet": "Rekap Manual"
+   }
+  ],
+  "ok": true,
+  "sumber": "/Kantor/A1",
+  "tabel": [
+   {
+    "baris": 10,
+    "status": "dimuat",
+    "tabel": "raw_a1",
+    "tarikan": 1
+   }
+  ]
+ },
+ "01_A1_finance_juli": {
+  "kantor": "A1",
+  "masalah": [
+   {
+    "file": "finance.xlsx",
+    "galat": false,
+    "jenis": "sheet_tak_dikenal",
+    "sheet": "Petunjuk"
+   }
+  ],
+  "ok": true,
+  "sumber": "/Kantor/A1/Finance",
+  "tabel": [
+   {
+    "baris": 11,
+    "status": "dimuat",
+    "tabel": "raw_finance_rekap_a1",
+    "tarikan": 1
+   },
+   {
+    "baris": 3,
+    "status": "dimuat",
+    "tabel": "raw_finance_rincian_a1",
+    "tarikan": 1
+   }
+  ]
+ },
+ "01_A1_finance_juli_ulang": {
+  "kantor": "A1",
+  "masalah": [
+   {
+    "file": "finance.xlsx",
+    "galat": false,
+    "jenis": "sheet_tak_dikenal",
+    "sheet": "Petunjuk"
+   }
+  ],
+  "ok": true,
+  "sumber": "/Kantor/A1/Finance",
+  "tabel": [
+   {
+    "baris": 11,
+    "status": "tidak berubah",
+    "tabel": "raw_finance_rekap_a1",
+    "tarikan": 1
+   },
+   {
+    "baris": 3,
+    "status": "tidak berubah",
+    "tabel": "raw_finance_rincian_a1",
+    "tarikan": 1
+   }
+  ]
+ },
+ "01_C1_capil_juli": {
+  "kantor": "C1",
+  "masalah": [
+   {
+    "file": "data.xlsx",
+    "galat": false,
+    "jenis": "kolom_tambahan",
+    "kolom": "Nama Lengkap, Catatan Petugas",
+    "sheet": "DATA"
+   },
+   {
+    "file": "data.xlsx",
+    "galat": false,
+    "jenis": "formula_tanpa_hasil",
+    "jumlah": 11,
+    "kolom": "Usia_Lahir",
+    "sel": "AA2",
+    "sel_akhir": "AA12",
+    "sheet": "DATA"
+   },
+   {
+    "file": "data.xlsx",
+    "galat": false,
+    "jenis": "sheet_tak_dikenal",
+    "sheet": "Rekap Manual"
+   }
+  ],
+  "ok": true,
+  "sumber": "/Kantor/C1",
+  "tabel": [
+   {
+    "baris": 11,
+    "status": "dimuat",
+    "tabel": "raw_c1",
+    "tarikan": 1
+   }
+  ]
+ },
+ "01_C1_finance_juli": {
+  "kantor": "C1",
+  "masalah": [
+   {
+    "file": "finance.xlsx",
+    "galat": false,
+    "jenis": "sheet_tak_dikenal",
+    "sheet": "Petunjuk"
+   }
+  ],
+  "ok": true,
+  "sumber": "/Kantor/C1/Finance",
+  "tabel": [
+   {
+    "baris": 11,
+    "status": "dimuat",
+    "tabel": "raw_finance_rekap_c1",
+    "tarikan": 1
+   },
+   {
+    "baris": 3,
+    "status": "dimuat",
+    "tabel": "raw_finance_rincian_c1",
+    "tarikan": 1
+   }
+  ]
+ },
+ "01_C1_finance_juli_ulang": {
+  "kantor": "C1",
+  "masalah": [
+   {
+    "file": "finance.xlsx",
+    "galat": false,
+    "jenis": "sheet_tak_dikenal",
+    "sheet": "Petunjuk"
+   }
+  ],
+  "ok": true,
+  "sumber": "/Kantor/C1/Finance",
+  "tabel": [
+   {
+    "baris": 11,
+    "status": "tidak berubah",
+    "tabel": "raw_finance_rekap_c1",
+    "tarikan": 1
+   },
+   {
+    "baris": 3,
+    "status": "tidak berubah",
+    "tabel": "raw_finance_rincian_c1",
+    "tarikan": 1
+   }
+  ]
+ },
+ "02_A1_capil_agustus": {
+  "kantor": "A1",
+  "masalah": [
+   {
+    "file": "data.xlsx",
+    "galat": false,
+    "jenis": "kolom_tambahan",
+    "kolom": "Nama Lengkap, Catatan Petugas",
+    "sheet": "DATA"
+   },
+   {
+    "file": "data.xlsx",
+    "galat": false,
+    "jenis": "formula_tanpa_hasil",
+    "jumlah": 11,
+    "kolom": "Usia_Lahir",
+    "sel": "AA2",
+    "sel_akhir": "AA12",
+    "sheet": "DATA"
+   },
+   {
+    "file": "data.xlsx",
+    "galat": false,
+    "jenis": "sheet_tak_dikenal",
+    "sheet": "Rekap Manual"
+   }
+  ],
+  "ok": true,
+  "sumber": "/Kantor/A1",
+  "tabel": [
+   {
+    "baris": 11,
+    "status": "dimuat",
+    "tabel": "raw_a1",
+    "tarikan": 2
+   }
+  ]
+ },
+ "02_A1_finance_agustus": {
+  "kantor": "A1",
+  "masalah": [
+   {
+    "file": "finance.xlsx",
+    "galat": false,
+    "jenis": "sheet_tak_dikenal",
+    "sheet": "Petunjuk"
+   }
+  ],
+  "ok": true,
+  "sumber": "/Kantor/A1/Finance",
+  "tabel": [
+   {
+    "baris": 11,
+    "status": "dimuat",
+    "tabel": "raw_finance_rekap_a1",
+    "tarikan": 2
+   },
+   {
+    "baris": 3,
+    "status": "dimuat",
+    "tabel": "raw_finance_rincian_a1",
+    "tarikan": 2
+   }
+  ]
+ },
+ "02_C1_capil_agustus": {
+  "kantor": "C1",
+  "masalah": [
+   {
+    "file": "data.xlsx",
+    "galat": false,
+    "jenis": "kolom_tambahan",
+    "kolom": "Nama Lengkap, Catatan Petugas",
+    "sheet": "DATA"
+   },
+   {
+    "file": "data.xlsx",
+    "galat": false,
+    "jenis": "formula_tanpa_hasil",
+    "jumlah": 12,
+    "kolom": "Usia_Lahir",
+    "sel": "AA2",
+    "sel_akhir": "AA13",
+    "sheet": "DATA"
+   },
+   {
+    "file": "data.xlsx",
+    "galat": false,
+    "jenis": "sheet_tak_dikenal",
+    "sheet": "Rekap Manual"
+   }
+  ],
+  "ok": true,
+  "sumber": "/Kantor/C1",
+  "tabel": [
+   {
+    "baris": 12,
+    "status": "dimuat",
+    "tabel": "raw_c1",
+    "tarikan": 2
+   }
+  ]
+ },
+ "02_C1_finance_agustus": {
+  "kantor": "C1",
+  "masalah": [
+   {
+    "file": "finance.xlsx",
+    "galat": false,
+    "jenis": "sheet_tak_dikenal",
+    "sheet": "Petunjuk"
+   }
+  ],
+  "ok": true,
+  "sumber": "/Kantor/C1/Finance",
+  "tabel": [
+   {
+    "baris": 11,
+    "status": "dimuat",
+    "tabel": "raw_finance_rekap_c1",
+    "tarikan": 2
+   },
+   {
+    "baris": 3,
+    "status": "dimuat",
+    "tabel": "raw_finance_rincian_c1",
+    "tarikan": 2
+   }
+  ]
+ },
+ "03_C1_finance_agustus_koreksi": {
+  "kantor": "C1",
+  "masalah": [
+   {
+    "file": "finance.xlsx",
+    "galat": false,
+    "jenis": "sheet_tak_dikenal",
+    "sheet": "Petunjuk"
+   }
+  ],
+  "ok": true,
+  "sumber": "/Kantor/C1/Finance",
+  "tabel": [
+   {
+    "baris": 11,
+    "menggantikan": [
+     2
+    ],
+    "status": "dimuat",
+    "tabel": "raw_finance_rekap_c1",
+    "tarikan": 3
+   },
+   {
+    "baris": 3,
+    "menggantikan": [
+     2
+    ],
+    "status": "dimuat",
+    "tabel": "raw_finance_rincian_c1",
+    "tarikan": 3
+   }
+  ]
+ },
+ "04_A1_finance_ditolak": {
+  "error": "2 masalah — data kantor ini tidak dimuat",
+  "kantor": "A1",
+  "masalah": [
+   {
+    "file": "finance.xlsx",
+    "galat": true,
+    "jenis": "bukan_angka",
+    "kolom": "DISETOR",
+    "nilai": "-",
+    "sel": "D2",
+    "sheet": "REKAP"
+   },
+   {
+    "file": "finance.xlsx",
+    "galat": true,
+    "jenis": "bukan_angka",
+    "kolom": "TUNAI_ZF",
+    "nilai": "1,5",
+    "sel": "C3",
+    "sheet": "RINCIAN"
+   },
+   {
+    "file": "finance.xlsx",
+    "galat": false,
+    "jenis": "sheet_tak_dikenal",
+    "sheet": "Petunjuk"
+   }
+  ],
+  "ok": false,
+  "sumber": "/Kantor/A1/Finance",
+  "tabel": []
+ },
+ "04_A1_finance_gagal_simpan": {
+  "error": "1 masalah — data kantor ini tidak dimuat",
+  "kantor": "A1",
+  "masalah": [
+   {
+    "file": "finance.xlsx",
+    "galat": false,
+    "jenis": "sheet_tak_dikenal",
+    "sheet": "Petunjuk"
+   },
+   {
+    "detail": "koneksi putus (disimulasikan)",
+    "galat": true,
+    "jenis": "gagal_simpan",
+    "sistem": true
+   }
+  ],
+  "ok": false,
+  "sumber": "/Kantor/A1/Finance",
+  "tabel": []
+ },
+ "05_A1_capil_september": {
+  "kantor": "A1",
+  "masalah": [
+   {
+    "file": "data.xlsx",
+    "galat": false,
+    "jenis": "kolom_tambahan",
+    "kolom": "Nama Lengkap, Catatan Petugas",
+    "sheet": "DATA"
+   },
+   {
+    "file": "data.xlsx",
+    "galat": false,
+    "jenis": "formula_tanpa_hasil",
+    "jumlah": 12,
+    "kolom": "Usia_Lahir",
+    "sel": "AA2",
+    "sel_akhir": "AA13",
+    "sheet": "DATA"
+   },
+   {
+    "file": "data.xlsx",
+    "galat": false,
+    "jenis": "sheet_tak_dikenal",
+    "sheet": "Rekap Manual"
+   }
+  ],
+  "ok": true,
+  "sumber": "/Kantor/A1",
+  "tabel": [
+   {
+    "baris": 12,
+    "status": "dimuat",
+    "tabel": "raw_a1",
+    "tarikan": 3
+   }
+  ]
+ },
+ "05_A1_finance_september": {
+  "kantor": "A1",
+  "masalah": [
+   {
+    "file": "finance.xlsx",
+    "galat": false,
+    "jenis": "sheet_tak_dikenal",
+    "sheet": "Petunjuk"
+   }
+  ],
+  "ok": true,
+  "sumber": "/Kantor/A1/Finance",
+  "tabel": [
+   {
+    "baris": 11,
+    "status": "dimuat",
+    "tabel": "raw_finance_rekap_a1",
+    "tarikan": 3
+   },
+   {
+    "baris": 3,
+    "status": "dimuat",
+    "tabel": "raw_finance_rincian_a1",
+    "tarikan": 3
+   }
+  ]
+ },
+ "05_B2_finance_september": {
+  "kantor": "B2",
+  "masalah": [
+   {
+    "file": "finance.xlsx",
+    "galat": false,
+    "jenis": "sheet_tak_dikenal",
+    "sheet": "Petunjuk"
+   }
+  ],
+  "ok": true,
+  "sumber": "/Kantor/B2/Finance",
+  "tabel": [
+   {
+    "baris": 11,
+    "status": "dimuat",
+    "tabel": "raw_finance_rekap_b2",
+    "tarikan": 1
+   },
+   {
+    "baris": 3,
+    "status": "dimuat",
+    "tabel": "raw_finance_rincian_b2",
+    "tarikan": 1
+   }
+  ]
+ },
+ "06_B2_finance_airbyte_aktif": {
+  "kantor": "B2",
+  "masalah": [
+   {
+    "file": "finance.xlsx",
+    "galat": false,
+    "jenis": "sheet_tak_dikenal",
+    "sheet": "Petunjuk"
+   }
+  ],
+  "ok": true,
+  "sumber": "/Kantor/B2/Finance",
+  "tabel": [
+   {
+    "airbyte_aktif": true,
+    "baris": 11,
+    "status": "tidak berubah",
+    "tabel": "raw_finance_rekap_b2",
+    "tarikan": 1
+   },
+   {
+    "baris": 3,
+    "status": "tidak berubah",
+    "tabel": "raw_finance_rincian_b2",
+    "tarikan": 1
+   }
+  ]
+ },
+ "06_C1_capil_september": {
+  "kantor": "C1",
+  "masalah": [
+   {
+    "file": "data.xlsx",
+    "galat": false,
+    "jenis": "kolom_tambahan",
+    "kolom": "Nama Lengkap, Catatan Petugas",
+    "sheet": "DATA"
+   },
+   {
+    "file": "data.xlsx",
+    "galat": false,
+    "jenis": "formula_tanpa_hasil",
+    "jumlah": 13,
+    "kolom": "Usia_Lahir",
+    "sel": "AA2",
+    "sel_akhir": "AA14",
+    "sheet": "DATA"
+   },
+   {
+    "file": "data.xlsx",
+    "galat": false,
+    "jenis": "sheet_tak_dikenal",
+    "sheet": "Rekap Manual"
+   }
+  ],
+  "ok": true,
+  "sumber": "/Kantor/C1",
+  "tabel": [
+   {
+    "baris": 13,
+    "status": "dimuat",
+    "tabel": "raw_c1",
+    "tarikan": 3
+   }
+  ]
+ }
+}

@@ -1,0 +1,223 @@
+{
+ "catatan": [
+  "Tanpa data di warehouse: A2, A3, B1, B2, B3, B4, C2, C3, C4, C5, C6"
+ ],
+ "xlsx": {
+  "charts": [
+   {
+    "refs": [],
+    "texts": [
+     "Dinamika Nasabah Tunai &amp; Simpanan",
+     "Indeks (bulan pertama = 100)"
+    ],
+    "types": []
+   },
+   {
+    "refs": [],
+    "texts": [
+     "Nasabah Aktif per Bulan"
+    ],
+    "types": []
+   },
+   {
+    "refs": [],
+    "texts": [
+     "Total Kontribusi vs Total Setor per Bulan"
+    ],
+    "types": []
+   },
+   {
+    "refs": [],
+    "texts": [
+     "CAD Bulan Ini per Bulan"
+    ],
+    "types": []
+   },
+   {
+    "refs": [],
+    "texts": [
+     "Komposisi Simpanan per Kantor — JANUARI 2026"
+    ],
+    "types": []
+   },
+   {
+    "refs": [],
+    "texts": [
+     "Nasabah Tunai vs Total Anggota per Kantor — JANUARI 2026"
+    ],
+    "types": []
+   }
+  ],
+  "sheets": {
+   "1_26": {
+    "cells": {
+     "A1": "REKAPITULASI SIMPANAN BULANAN KOPERASI WIWAHA",
+     "A10": "B2",
+     "A11": "B3",
+     "A12": "B4",
+     "A13": "C1",
+     "A14": "C2",
+     "A15": "C3",
+     "A16": "C4",
+     "A17": "C5",
+     "A18": "C6",
+     "A19": "TOTAL",
+     "A2": "BULAN: JANUARI 2026",
+     "A21": "BULAN",
+     "A22": "JANUARI",
+     "A23": "FEBRUARI",
+     "A24": "MARET",
+     "A25": "APRIL",
+     "A26": "MEI",
+     "A27": "JUNI",
+     "A28": "JULI",
+     "A29": "AGUSTUS",
+     "A30": "SEPTEMBER",
+     "A31": "OKTOBER",
+     "A32": "NOVEMBER",
+     "A33": "DESEMBER",
+     "A34": "TOTAL",
+     "A4": "NAMA KOPERASI",
+     "A6": "A1",
+     "A7": "A2",
+     "A8": "A3",
+     "A9": "B1",
+     "B13": 22,
+     "B19": 30,
+     "B22": 30,
+     "B34": 30,
+     "B4": "NASABAH TUNAI",
+     "B5": "1+2+3",
+     "B6": 8,
+     "C13": 4,
+     "C19": 6,
+     "C22": 6,
+     "C34": 6,
+     "C4": "NASABAH AKTIF",
+     "C5": 1,
+     "C6": 2,
+     "D13": 6,
+     "D19": 8,
+     "D22": 8,
+     "D34": 8,
+     "D5": 2,
+     "D6": 2,
+     "E13": 1,
+     "E19": 2,
+     "E22": 2,
+     "E34": 2,
+     "E5": 3,
+     "E6": 1,
+     "F13": 11,
+     "F19": 16,
+     "F22": 16,
+     "F34": 16,
+     "F4": "TOTAL ANGGOTA",
+     "F6": 5,
+     "G13": 3010000.5,
+     "G19": 4020001,
+     "G22": 4020001,
+     "G34": 4020001,
+     "G4": "SIMPANAN WAJIB",
+     "G6": 1010000.5,
+     "H13": 300000,
+     "H19": 400000,
+     "H22": 400000,
+     "H34": 400000,
+     "H4": "SIMPANAN POKOK",
+     "H6": 100000,
+     "I13": 5000,
+     "I19": 10000,
+     "I22": 10000,
+     "I34": 10000,
+     "I4": "SIMPANAN SUKARELA",
+     "I6": 5000,
+     "J13": 3315000.5,
+     "J19": 4430001,
+     "J22": 4430001,
+     "J34": 4430001,
+     "J4": "TOTAL KONTRIBUSI",
+     "J6": 1115000.5,
+     "K13": 2700000,
+     "K19": 3600000,
+     "K22": 3600000,
+     "K34": 3600000,
+     "K4": "PEMBULATAN SIMPANAN WAJIB",
+     "K6": 900000,
+     "L13": 270000,
+     "L19": 360000,
+     "L22": 360000,
+     "L34": 360000,
+     "L4": "PEMBULATAN SIMPANAN POKOK",
+     "L6": 90000,
+     "M13": 16000,
+     "M19": 22000,
+     "M22": 22000,
+     "M34": 22000,
+     "M4": "PEMBULATAN CAD BULAN INI",
+     "M6": 6000,
+     "N13": 2986000,
+     "N19": 3982000,
+     "N22": 3982000,
+     "N34": 3982000,
+     "N4": "TOTAL SETOR",
+     "N6": 996000,
+     "O13": 15999.25,
+     "O19": 21999,
+     "O22": 21999,
+     "O34": 21999,
+     "O4": "CAD BULAN INI",
+     "O6": 5999.75,
+     "P13": 62261000,
+     "P19": 63284000,
+     "P22": 63284000,
+     "P34": 63284000,
+     "P4": "AKUMULASI CAD",
+     "P6": 1023000,
+     "Q13": 6,
+     "Q19": 10,
+     "Q22": 10,
+     "Q34": 10,
+     "Q4": "JUMLAH PETUGAS",
+     "Q6": 4,
+     "S21": "INDEKS NASABAH TUNAI",
+     "S22": 100,
+     "T21": "INDEKS SIMPANAN WAJIB",
+     "T22": 100,
+     "U21": "INDEKS SIMPANAN POKOK",
+     "U22": 100,
+     "V21": "INDEKS SIMPANAN SUKARELA",
+     "V22": 100
+    },
+    "hidden_columns": [
+     "S",
+     "T",
+     "U",
+     "V"
+    ],
+    "merged": [
+     "A1:Q1",
+     "A2:Q2",
+     "A4:A5",
+     "C4:E4",
+     "F4:F5",
+     "G4:G5",
+     "H4:H5",
+     "I4:I5",
+     "J4:J5",
+     "K4:K5",
+     "L4:L5",
+     "M4:M5",
+     "N4:N5",
+     "O4:O5",
+     "P4:P5",
+     "Q4:Q5"
+    ],
+    "print_area": "'1_26'!$A$1:$Q$114",
+    "row_breaks": [
+     35
+    ]
+   }
+  }
+ }
+}

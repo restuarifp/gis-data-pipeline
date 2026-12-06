@@ -1,10 +1,7 @@
 """
 Laporan keuangan: kolom PEMBULATAN, TOTAL SETOR, dan AKUMULASI CAD.
 
-Jalankan (dari root repo, di image notif-relay supaya dependensinya sama):
-
-    docker run --rm -v "$PWD":/repo -w /repo gis-data-pipeline-notif-relay \
-        python -m unittest discover -s tests -v
+Jalankan bersama seluruh suite: tests/run.sh unit (lihat tests/README.md).
 """
 
 import io
@@ -15,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
+import helpers  # noqa: E402,F401  (pins test env)
 import report_finance as rf  # noqa: E402
 from openpyxl import load_workbook  # noqa: E402
 

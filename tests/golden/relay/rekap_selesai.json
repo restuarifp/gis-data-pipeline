@@ -1,0 +1,17 @@
+{
+ "1_jadwal_bersih_tanpa_data_baru": [],
+ "2_jadwal_muncul_masalah": [
+  "⚠️ <b>Rekap pengecekan data keuangan</b>\n01/10 16:30 · 1 kantor diperiksa · 3s\n\n❌ Ditolak (1): A1\n<i>Data kantor yang ditolak tidak dimasukkan; laporan tetap memakai data terakhir yang benar. Setelah file diperbaiki di Nextcloud, pengecekan berikutnya otomatis memasukkannya.</i>\n\n<b>A1</b>\n<i>f.xlsx · sheet REKAP</i>\n• Sel <code>D2</code> (kolom DISETOR) berisi \"-\" → kosongkan sel atau isi <code>0</code>."
+ ],
+ "3_jadwal_masalah_sama": [],
+ "4_jadwal_masalah_sama_setelah_jeda": [
+  "⚠️ <b>Rekap pengecekan data keuangan</b>\n01/10 16:30 · 1 kantor diperiksa · 3s\n<i>Pengingat: masalah di bawah ini belum diperbaiki sejak rekap sebelumnya.</i>\n\n❌ Ditolak (1): A1\n<i>Data kantor yang ditolak tidak dimasukkan; laporan tetap memakai data terakhir yang benar. Setelah file diperbaiki di Nextcloud, pengecekan berikutnya otomatis memasukkannya.</i>\n\n<b>A1</b>\n<i>f.xlsx · sheet REKAP</i>\n• Sel <code>D2</code> (kolom DISETOR) berisi \"-\" → kosongkan sel atau isi <code>0</code>."
+ ],
+ "5_manual_masalah_sama": [
+  "⚠️ <b>Rekap pengecekan data keuangan</b>\n01/10 16:30 · 1 kantor diperiksa · 3s\n\n❌ Ditolak (1): A1\n<i>Data kantor yang ditolak tidak dimasukkan; laporan tetap memakai data terakhir yang benar. Setelah file diperbaiki di Nextcloud, pengecekan berikutnya otomatis memasukkannya.</i>\n\n<b>A1</b>\n<i>f.xlsx · sheet REKAP</i>\n• Sel <code>D2</code> (kolom DISETOR) berisi \"-\" → kosongkan sel atau isi <code>0</code>."
+ ],
+ "6_jadwal_diperbaiki_dimuat": [
+  "✅ <b>Rekap pengecekan data keuangan</b>\n01/10 16:30 · 1 kantor diperiksa · 3s\n\n✅ Data masuk (1): A1"
+ ],
+ "7_jadwal_bersih_tanpa_data_baru": []
+}

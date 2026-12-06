@@ -1,0 +1,15 @@
+# Test runner: every script's dependencies + the same dbt as Dockerfile.dbt.
+# Used by tests/docker-compose.yml (tests/run.sh); the repo is mounted at /repo.
+FROM python:3.12-slim
+
+COPY scripts/requirements.txt scripts/requirements-notif-relay.txt /tmp/req/
+RUN pip install --no-cache-dir -r /tmp/req/requirements.txt \
+        -r /tmp/req/requirements-notif-relay.txt \
+        "dbt-core==1.10.22" "dbt-postgres==1.9.1"
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/repo/tests \
+    HOME=/tmp \
+    DBT_SEND_ANONYMOUS_USAGE_STATS=false
+WORKDIR /repo

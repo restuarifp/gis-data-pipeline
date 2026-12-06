@@ -1,0 +1,210 @@
+{
+ "kolom_ganda": {
+  "jumlah_baris": {
+   "REKAP": 11,
+   "RINCIAN": 3
+  },
+  "masalah": [
+   {
+    "galat": true,
+    "jenis": "kolom_ganda",
+    "kolom": "DISETOR",
+    "sel": "F1",
+    "sheet": "REKAP"
+   },
+   {
+    "galat": false,
+    "jenis": "sheet_tak_dikenal",
+    "sheet": "Petunjuk"
+   }
+  ]
+ },
+ "kolom_hilang_dan_salah_ketik": {
+  "jumlah_baris": {
+   "REKAP": 11,
+   "RINCIAN": 3
+  },
+  "masalah": [
+   {
+    "galat": true,
+    "jenis": "kolom_hilang",
+    "kolom": "TUNAI_IFQ",
+    "sheet": "RINCIAN"
+   },
+   {
+    "galat": false,
+    "jenis": "kolom_tambahan",
+    "kolom": "TUNAI_IFQQ",
+    "sheet": "RINCIAN"
+   },
+   {
+    "galat": false,
+    "jenis": "sheet_tak_dikenal",
+    "sheet": "Petunjuk"
+   }
+  ]
+ },
+ "kolom_huruf_kecil_tetap_cocok": {
+  "jumlah_baris": {
+   "REKAP": 11,
+   "RINCIAN": 3
+  },
+  "masalah": [
+   {
+    "galat": false,
+    "jenis": "sheet_tak_dikenal",
+    "sheet": "Petunjuk"
+   }
+  ]
+ },
+ "nama_sheet_huruf_kecil": {
+  "jumlah_baris": {
+   "REKAP": 11,
+   "RINCIAN": 3
+  },
+  "masalah": [
+   {
+    "galat": false,
+    "jenis": "sheet_tak_dikenal",
+    "sheet": "Petunjuk"
+   }
+  ]
+ },
+ "rumus_tanpa_hasil": {
+  "jumlah_baris": {
+   "REKAP": 11,
+   "RINCIAN": 3
+  },
+  "masalah": [
+   {
+    "galat": true,
+    "jenis": "formula_tanpa_hasil",
+    "kolom": "PEMBULATAN_SETOR",
+    "sel": "E2",
+    "sheet": "REKAP"
+   },
+   {
+    "galat": false,
+    "jenis": "sheet_tak_dikenal",
+    "sheet": "Petunjuk"
+   }
+  ]
+ },
+ "sheet_hilang": {
+  "jumlah_baris": {
+   "REKAP": 11
+  },
+  "masalah": [
+   {
+    "galat": false,
+    "jenis": "sheet_tak_dikenal",
+    "sheet": "Rincian Sept"
+   },
+   {
+    "galat": false,
+    "jenis": "sheet_tak_dikenal",
+    "sheet": "Petunjuk"
+   }
+  ]
+ },
+ "sheet_kosong": {
+  "jumlah_baris": {
+   "REKAP": 11,
+   "RINCIAN": 0
+  },
+  "masalah": [
+   {
+    "galat": false,
+    "jenis": "sheet_tak_dikenal",
+    "sheet": "Petunjuk"
+   },
+   {
+    "galat": true,
+    "jenis": "sheet_kosong",
+    "sheet": "RINCIAN"
+   }
+  ]
+ },
+ "tanggal_dan_bool_di_sel_angka": {
+  "jumlah_baris": {
+   "REKAP": 11,
+   "RINCIAN": 3
+  },
+  "masalah": [
+   {
+    "galat": true,
+    "jenis": "bukan_angka",
+    "kolom": "TOTAL_100_PERSEN",
+    "nilai": "2026-09-01 00:00:00",
+    "sel": "B2",
+    "sheet": "REKAP"
+   },
+   {
+    "galat": true,
+    "jenis": "bukan_angka",
+    "kolom": "DIKELOLA_KANWIL",
+    "nilai": "True",
+    "sel": "C2",
+    "sheet": "REKAP"
+   },
+   {
+    "galat": false,
+    "jenis": "sheet_tak_dikenal",
+    "sheet": "Petunjuk"
+   }
+  ]
+ },
+ "teks_di_sel_angka": {
+  "jumlah_baris": {
+   "REKAP": 11,
+   "RINCIAN": 3
+  },
+  "masalah": [
+   {
+    "galat": true,
+    "jenis": "bukan_angka",
+    "kolom": "TOTAL_100_PERSEN",
+    "nilai": "Rp 1.000.000",
+    "sel": "B3",
+    "sheet": "REKAP"
+   },
+   {
+    "galat": true,
+    "jenis": "bukan_angka",
+    "kolom": "DISETOR",
+    "nilai": "-",
+    "sel": "D4",
+    "sheet": "REKAP"
+   },
+   {
+    "galat": true,
+    "jenis": "bukan_angka",
+    "kolom": "DISETOR",
+    "nilai": "-",
+    "sel": "D5",
+    "sheet": "REKAP"
+   },
+   {
+    "galat": true,
+    "jenis": "bukan_angka",
+    "kolom": "TUNAI_ZF",
+    "nilai": "1,5",
+    "sel": "C3",
+    "sheet": "RINCIAN"
+   },
+   {
+    "galat": true,
+    "jenis": "bukan_angka",
+    "kolom": "NOMINAL_FI",
+    "nilai": "12 345",
+    "sel": "L4",
+    "sheet": "RINCIAN"
+   },
+   {
+    "galat": false,
+    "jenis": "sheet_tak_dikenal",
+    "sheet": "Petunjuk"
+   }
+  ]
+ }
+}

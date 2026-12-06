@@ -30,11 +30,18 @@ ada di memori, dengan biaya Kubernetes yang sering OOM (lihat
   Airbyte (`TUNAI IFQ` → `TUNAI_IFQ`). Kolom wajib hilang, sel angka berisi teks,
   atau formula tanpa hasil tersimpan → kantor ditolak dengan alamat selnya.
   Airbyte dulu memuat kasus terakhir itu sebagai kosong tanpa suara.
-- **Lewati bila tidak berubah — di bulan yang sama.** Sidik SHA-256 atas isi data
-  (bukan byte file) disimpan di `_airbyte_meta`. Kalau sama dengan tarikan
-  terakhir *dan* tarikan itu sudah terjadi bulan ini (`LOAD_TIMEZONE`), tidak ada
-  baris baru. Run per jam tidak lagi menggandakan data, tapi setiap bulan tetap
-  punya tarikan sendiri untuk potret Rekap Bulanan.
+- **Satu tarikan per kantor per bulan laporan** (diubah 2026-12). Bulan laporan
+  ikut tanggal tutup laporan (`REPORT_CUTOFF_DAY`, default 25, `LOAD_TIMEZONE`):
+  tarikan pada [25 bulan X, 25 bulan X+1) milik bulan X — data November masih
+  boleh diubah kantor sampai 24 Desember. File yang berubah di dalam bulan
+  laporan yang sama **menggantikan** tarikan bulan itu (baris lama dihapus,
+  tarikan baru `MAX + 1`), bukan menambah tarikan. Laporan tetap memotret
+  "tarikan terakhir sebelum tgl tutup", jadi angkanya sama dengan aturan lama.
+  Sidik SHA-256 atas isi data (bukan byte file) disimpan di `_airbyte_meta`;
+  sama dengan tarikan terakhir *dan* tarikan itu milik bulan laporan berjalan =
+  dilewati. Bulan laporan baru selalu dapat tarikan sendiri. Generation 0
+  (saldo awal CAD) tidak pernah disentuh. Tarikan lama dirapikan sekali dengan
+  `scripts/maintenance/satu_tarikan_per_bulan.sql`.
 - **Jadwal pindah ke loader** (`SCHEDULE_INTERVAL_MINUTES`). Run terjadwal kini
   lewat `JobRunner.run_now()` sehingga tunduk pada lock single-flight yang sama
   dengan `/load` dan tercatat di `/status`. Sebelumnya loop `--watch` memanggil
