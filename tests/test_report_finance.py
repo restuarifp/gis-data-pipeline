@@ -133,11 +133,74 @@ class TestAkumulasiCad(unittest.TestCase):
         self.assertEqual(pb[1]["A1"]["akumulasi_cad"], 100)
 
 
+class TestKonsolidasiCad(unittest.TestCase):
+    """Revisi AKUMULASI CAD: menimpa di bulan revisi, lanjut dari situ sesudahnya."""
+
+    def _data(self):
+        return {
+            (2026, 7): {"A1": _rec(100, datetime(2026, 7, 30)), "B2": _rec(5, datetime(2026, 7, 30))},
+            (2026, 8): {"A1": _rec(200, datetime(2026, 8, 30)), "B2": _rec(5, datetime(2026, 8, 30))},
+            (2026, 9): {"A1": _rec(300, datetime(2026, 9, 30)), "B2": _rec(5, datetime(2026, 9, 30))},
+        }
+
+    def test_revisi_menimpa_lalu_lanjut(self):
+        pb = rf.susun_per_bulan(self._data(), ["A1", "B2"], 2026, {"A1": 1000},
+                                {"A1": {(2026, 8): 50_000}})
+        self.assertEqual(pb[7]["A1"]["akumulasi_cad"], 1100)
+        self.assertEqual(pb[8]["A1"]["akumulasi_cad"], 50_000)      # termasuk pembulatan Agustus
+        self.assertTrue(pb[8]["A1"]["cad_dikonsolidasi"])
+        self.assertEqual(pb[9]["A1"]["akumulasi_cad"], 50_300)      # + PEMBULATAN CAD September
+        self.assertNotIn("cad_dikonsolidasi", pb[9]["A1"])
+        self.assertEqual(pb[9]["B2"]["akumulasi_cad"], 15)          # kantor lain tidak tersentuh
+
+    def test_revisi_berurutan_dan_sebelum_data_pertama(self):
+        kons = {"A1": {(2026, 1): 7_000, (2026, 9): 1}}
+        pb = rf.susun_per_bulan(self._data(), ["A1"], 2026, {"A1": 1000}, kons)
+        self.assertEqual(pb[7]["A1"]["akumulasi_cad"], 7_100)       # titik awal = revisi Januari
+        self.assertEqual(pb[8]["A1"]["akumulasi_cad"], 7_300)
+        self.assertEqual(pb[9]["A1"]["akumulasi_cad"], 1)
+
+    def test_revisi_di_bulan_tanpa_tarikan_baru(self):
+        feb = _rec(300, datetime(2026, 2, 28))
+        pb = rf.susun_per_bulan({(2026, 2): {"A1": feb}, (2026, 3): {"A1": feb},
+                                 (2026, 4): {"A1": _rec(10, datetime(2026, 4, 30))}},
+                                ["A1"], 2026, {}, {"A1": {(2026, 3): 999}})
+        self.assertEqual(pb[3]["A1"]["akumulasi_cad"], 999)
+        self.assertEqual(pb[4]["A1"]["akumulasi_cad"], 1009)
+
+    def test_tanpa_revisi_sama_dengan_sebelumnya(self):
+        self.assertEqual(rf.susun_per_bulan(self._data(), ["A1"], 2026, {"A1": 5}),
+                         rf.susun_per_bulan(self._data(), ["A1"], 2026, {"A1": 5}, {}))
+
+
+class TestValidasiKonsolidasi(unittest.TestCase):
+    def test_sah(self):
+        k, b, t, n, a = rf.ck.validasi(" a1 ", "8", 2026, "67820000.5", "  konversi   saldo ")
+        self.assertEqual((k, b, t, str(n), a), ("A1", 8, 2026, "67820000.50", "konversi saldo"))
+
+    def test_ditolak(self):
+        kasus = {
+            "kantor": ("../x", 8, 2026, "1", "alasan ok"),
+            "bulan": ("A1", 13, 2026, "1", "alasan ok"),
+            "masa_depan": ("A1", 1, 2999, "1", "alasan ok"),
+            "nilai_teks": ("A1", 8, 2026, "1.234.000", "alasan ok"),
+            "nilai_bool": ("A1", 8, 2026, True, "alasan ok"),
+            "nilai_besar": ("A1", 8, 2026, "1e14", "alasan ok"),
+            "nilai_nan": ("A1", 8, 2026, "NaN", "alasan ok"),
+            "alasan_pendek": ("A1", 8, 2026, "1", "ok"),
+        }
+        for nama, arg in kasus.items():
+            with self.subTest(nama=nama), self.assertRaises(ValueError):
+                rf.ck.validasi(*arg)
+
+
 class TestLaporan(unittest.TestCase):
     """bangun_laporan() ujung ke ujung dengan ambil_data() dipalsukan."""
 
     def setUp(self):
-        self._asli = (rf.ambil_data, rf.laporan_aktif, rf.rs._kunci_xlsx, rf.ambil_saldo_awal)
+        self._asli = (rf.ambil_data, rf.laporan_aktif, rf.rs._kunci_xlsx, rf.ambil_saldo_awal,
+                      rf.ambil_konsolidasi)
+        rf.ambil_konsolidasi = lambda: {}
         rf.laporan_aktif = lambda: (True, "")
         rf.rs._kunci_xlsx = lambda b: b
         rf.ambil_saldo_awal = lambda: {"A1": 5000}
@@ -149,7 +212,8 @@ class TestLaporan(unittest.TestCase):
         }
 
     def tearDown(self):
-        rf.ambil_data, rf.laporan_aktif, rf.rs._kunci_xlsx, rf.ambil_saldo_awal = self._asli
+        (rf.ambil_data, rf.laporan_aktif, rf.rs._kunci_xlsx, rf.ambil_saldo_awal,
+         rf.ambil_konsolidasi) = self._asli
 
     def test_kolom_dan_total(self):
         isi, _, _ = rf.bangun_laporan(2, 2026)

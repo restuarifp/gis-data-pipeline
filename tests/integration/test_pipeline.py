@@ -379,6 +379,33 @@ class TestPipeline(unittest.TestCase):
         assert_golden(self, "integration/query_laporan_keuangan",
                       {"saldo_awal": saldo, "ambil_data": data, "susun_per_bulan": per_bulan})
 
+    def test_konsolidasi_cad_di_database(self):
+        ck = rf.ck
+        dasar = rf.akumulasi_per_kantor(9, 2026)
+        self.assertEqual(rf.ambil_konsolidasi(), {})          # belum ada tabel = tanpa revisi
+        baris = ck.ajukan("A1", 8, 2026, *ck.validasi("A1", 8, 2026, "5000000", "konversi")[3:],
+                          oleh="@op", oleh_id=42, nilai_sebelum=dasar["A1"]["akumulasi"])
+        try:
+            self.assertEqual(rf.ambil_konsolidasi(), {"A1": {(2026, 8): 5_000_000.0}})
+            sesudah = rf.akumulasi_per_kantor(9, 2026)
+            pemb_sep = sesudah["A1"]["pemb_cad"]
+            self.assertEqual(sesudah["A1"]["akumulasi"], 5_000_000 + pemb_sep)
+            self.assertEqual(sesudah["C1"], dasar["C1"])
+            self.assertTrue(rf.akumulasi_per_kantor(8, 2026)["A1"]["dikonsolidasi"])
+            # The finished report shows it and notes it.
+            _, _, catatan = rf.bangun_laporan(9, 2026)
+            self.assertTrue(any("A1 dikonsolidasi per 2026-08" in c for c in catatan), catatan)
+            riw = ck.riwayat()
+            self.assertEqual((riw[0]["id"], riw[0]["berlaku"], riw[0]["nilai_sebelum"]),
+                             (baris["id"], True, dasar["A1"]["akumulasi"]))
+        finally:
+            ck.batalkan(baris["id"], "@op", "tes selesai")
+        self.assertEqual(rf.ambil_konsolidasi(), {})
+        self.assertEqual(rf.akumulasi_per_kantor(9, 2026), dasar)
+        self.assertIsNotNone(ck.riwayat()[0]["dibatalkan_pada"])   # audit row kept
+        with self.assertRaises(ValueError):
+            ck.batalkan(baris["id"], "@op")
+
     def test_laporan_xlsx(self):
         keluaran = {}
         for b in (8, 9):

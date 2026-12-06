@@ -114,7 +114,8 @@ class TestRekapBulanan(unittest.TestCase):
 class TestLaporanKeuangan(unittest.TestCase):
     def setUp(self):
         for nama, fungsi in (("ambil_data", data_keuangan),
-                             ("ambil_saldo_awal", lambda: {"A1": 1_000_000, "C1": 62_245_000})):
+                             ("ambil_saldo_awal", lambda: {"A1": 1_000_000, "C1": 62_245_000}),
+                             ("ambil_konsolidasi", lambda: {})):
             p = mock.patch.object(rf, nama, side_effect=fungsi)
             p.start()
             self.addCleanup(p.stop)

@@ -35,7 +35,9 @@ benar, dan judul yang hilang/berubah menggagalkan laporan dengan pesan jelas:
                        tiap bulan dari bulan tarikan finance pertama s.d.
                        bulan laporan; tiap bulan hanya tarikan terakhir bulan
                        itu, dan hanya bila tarikannya memang milik bulan itu
-                       (25 bulan X s.d. 24 bulan X+1)
+                       (25 bulan X s.d. 24 bulan X+1). Konsolidasi CAD
+                       (cad_konsolidasi.py) menimpa akumulasi di bulan revisinya;
+                       bulan sesudahnya lanjut dari nilai revisi itu.
   JUMLAH PETUGAS       capil dengan LMG bukan PRA / PJ% / KPJ% (= pengurus)
 
 Grafik dibuat oleh kode, BUKAN disimpan di template: openpyxl membuang chart
@@ -63,6 +65,7 @@ import re
 from datetime import date
 from pathlib import Path
 
+import cad_konsolidasi as ck
 import report_summary as rs
 from report_summary import ReportError
 
@@ -297,6 +300,11 @@ def ambil_saldo_awal() -> dict:
         raise ReportError(f"query saldo awal CAD gagal: {str(exc).strip()[:300]}") from exc
 
 
+def ambil_konsolidasi() -> dict:
+    """{kantor_id: {(tahun, bulan): AKUMULASI CAD revisi}} — lihat cad_konsolidasi.py."""
+    return ck.aktif()
+
+
 def _nilai_baris(rec: dict, akumulasi: float) -> dict:
     """Nilai satu baris (kunci = nama di HEADER), termasuk kolom turunan."""
     n = {k: rs._angka(rec.get(k)) for k in
@@ -310,7 +318,8 @@ def _nilai_baris(rec: dict, akumulasi: float) -> dict:
     return n
 
 
-def susun_per_bulan(data: dict, kantor: list, tahun: int, saldo_awal: dict = None) -> dict:
+def susun_per_bulan(data: dict, kantor: list, tahun: int, saldo_awal: dict = None,
+                    konsolidasi: dict = None) -> dict:
     """
     {bulan di `tahun`: {kantor: nilai_baris}} dari hasil ambil_data().
 
@@ -323,23 +332,58 @@ def susun_per_bulan(data: dict, kantor: list, tahun: int, saldo_awal: dict = Non
     tarikan baru memakai potret
     bulan lalu (seperti kolom lain), tapi CAD-nya bukan uang baru — kalau
     ditambahkan lagi, akumulasinya terhitung dua kali.
+
+    `konsolidasi` ({kantor: {(tahun, bulan): nilai}}, ambil_konsolidasi()):
+    revisi AKUMULASI CAD. Di bulan revisi, akumulasi kantor itu = nilai revisi
+    (PEMBULATAN CAD bulan itu dianggap sudah termasuk); bulan sesudahnya lanjut
+    dari situ. Revisi sebelum bulan data pertama menjadi titik awal.
     """
     saldo_awal = saldo_awal or {}
+    konsolidasi = konsolidasi or {}
     akumulasi = {k: float(saldo_awal.get(k, 0)) for k in kantor}
+    urut = sorted(data)
+    if urut:
+        for k in kantor:
+            for tb in sorted(konsolidasi.get(k) or {}):
+                if tb < urut[0]:
+                    akumulasi[k] = float(konsolidasi[k][tb])
     per_bulan = {}
-    for (t, b) in sorted(data):
+    for (t, b) in urut:
         isi = {}
         for k in kantor:
             rec = data[(t, b)].get(k)
+            if rec is not None:
+                waktu = rec.get("ditarik_finance")
+                if waktu is not None and bulan_tarikan(waktu) == (t, b):
+                    akumulasi[k] += _uang(rec.get("pemb_cad"))
+            revisi = (konsolidasi.get(k) or {}).get((t, b))
+            if revisi is not None:
+                akumulasi[k] = float(revisi)
             if rec is None:
                 continue
-            waktu = rec.get("ditarik_finance")
-            if waktu is not None and bulan_tarikan(waktu) == (t, b):
-                akumulasi[k] += _uang(rec.get("pemb_cad"))
             isi[k] = _nilai_baris(rec, akumulasi[k])
+            if revisi is not None:
+                isi[k]["cad_dikonsolidasi"] = True
         if t == tahun:
             per_bulan[b] = isi
     return per_bulan
+
+
+def akumulasi_per_kantor(bulan: int, tahun: int) -> dict:
+    """
+    {kantor: {akumulasi, pemb_cad, ditarik_finance, dikonsolidasi}} untuk bulan
+    laporan — angka AKUMULASI CAD yang sama dengan Laporan Keuangan bulan itu.
+    Untuk panel Konsolidasi CAD (nilai sebelum revisi).
+    """
+    data = ambil_data(bulan, tahun)
+    kantor = sorted({k for isi in data.values() for k in isi})
+    isi = susun_per_bulan(data, kantor, tahun, ambil_saldo_awal(),
+                          ambil_konsolidasi()).get(bulan, {})
+    rec = data.get((tahun, bulan), {})
+    return {k: {"akumulasi": v["akumulasi_cad"], "pemb_cad": v["pemb_cad"],
+                "ditarik_finance": rec.get(k, {}).get("ditarik_finance"),
+                "dikonsolidasi": bool(v.get("cad_dikonsolidasi"))}
+            for k, v in sorted(isi.items())}
 
 
 def _cari_baris(ws, label: str, mulai: int) -> int:
@@ -412,7 +456,9 @@ def bangun_laporan(bulan: int, tahun: int) -> tuple:
         if kode:
             kantor_template[kode] = baris
 
-    per_bulan = susun_per_bulan(data, list(kantor_template), tahun, ambil_saldo_awal())
+    konsolidasi = ambil_konsolidasi()
+    per_bulan = susun_per_bulan(data, list(kantor_template), tahun, ambil_saldo_awal(),
+                                konsolidasi)
 
     # Tabel atas: bulan laporan per kantor.
     ini = per_bulan.get(bulan, {})
@@ -451,6 +497,11 @@ def bangun_laporan(bulan: int, tahun: int) -> tuple:
                    bulanan=(baris_judul + 1, baris_total_bawah - 1))
 
     catatan = _catatan(data.get((tahun, bulan), {}), kantor_template, bulan, tahun)
+    for k in sorted(konsolidasi):
+        for (t, b) in sorted(konsolidasi[k]):
+            if (t, b) <= (tahun, bulan):
+                catatan.append(f"AKUMULASI CAD {k} dikonsolidasi per {t:04d}-{b:02d}: "
+                               f"{konsolidasi[k][(t, b)]:,.2f}")
 
     buf = io.BytesIO()
     wb.save(buf)

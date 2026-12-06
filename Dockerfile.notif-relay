@@ -8,6 +8,8 @@ RUN pip install --no-cache-dir -r requirements-notif-relay.txt
 COPY scripts/notif_relay.py .
 COPY scripts/report_summary.py .
 COPY scripts/report_finance.py .
+# Konsolidasi CAD (Mini App tab CAD + AKUMULASI CAD di Laporan Keuangan)
+COPY scripts/cad_konsolidasi.py .
 # Rekap pengecekan data keuangan (pesan hasil excel-loader)
 COPY scripts/rekap_masalah.py .
 # Halaman Mini App dilayani di GET /app oleh notif_relay.py

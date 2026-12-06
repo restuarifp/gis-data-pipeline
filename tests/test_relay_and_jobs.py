@@ -219,6 +219,63 @@ class TestMiniAppAuth(unittest.TestCase):
             nr.api_run({"job": "rm"}, {"id": 42})
 
 
+class TestApiKonsolidasiCad(unittest.TestCase):
+    def setUp(self):
+        self.rek = Perekam().pasang(self)
+        self.disimpan = []
+        akumulasi = {"A1": {"akumulasi": 1_500_000.0, "pemb_cad": 25_000.0,
+                            "ditarik_finance": None, "dikonsolidasi": False}}
+        for obj, nama, fungsi in (
+            (nr.report_finance, "akumulasi_per_kantor", lambda b, t: akumulasi),
+            (nr.cad_konsolidasi, "ajukan",
+             lambda *a, **k: self.disimpan.append((a, k)) or {"id": 7, **k}),
+            (nr.cad_konsolidasi, "riwayat", lambda batas=50: []),
+        ):
+            p = mock.patch.object(obj, nama, side_effect=fungsi)
+            p.start()
+            self.addCleanup(p.stop)
+        p = mock.patch.object(nr.threading, "Thread")
+        self.thread = p.start()
+        self.addCleanup(p.stop)
+
+    def test_ajukan_menyimpan_dan_mengumumkan(self):
+        hasil = nr.api_cad_ajukan({"kantor": "a1", "bulan": 10, "tahun": 2026,
+                                   "nilai": "2000000", "alasan": "konversi saldo lama"},
+                                  {"id": 42, "username": "op"})
+        self.assertTrue(hasil["ok"])
+        (args, kw), = self.disimpan
+        self.assertEqual(args[:3], ("A1", 10, 2026))
+        self.assertEqual(str(args[3]), "2000000.00")
+        self.assertEqual(kw["nilai_sebelum"], 1_500_000.0)
+        self.assertEqual(kw["oleh"], "@op")
+        teks = self.thread.call_args.kwargs["args"][0]
+        self.assertIn("Rp 1.500.000 → <b>Rp 2.000.000</b>", teks)
+        self.assertIn("konversi saldo lama", teks)
+
+    def test_ajukan_ditolak(self):
+        for body in ({"kantor": "Z9", "bulan": 10, "tahun": 2026, "nilai": "1", "alasan": "tanpa data"},
+                     {"kantor": "A1", "bulan": 10, "tahun": 2026, "nilai": "x", "alasan": "salah"},
+                     {"kantor": "A1", "bulan": 10, "tahun": 2026, "nilai": "1", "alasan": ""}):
+            with self.subTest(body=body), self.assertRaises(nr.WebAppError) as e:
+                nr.api_cad_ajukan(body, {"id": 42})
+            self.assertEqual(e.exception.kode, 400)
+        self.assertEqual(self.disimpan, [])
+
+    def test_rute_post_saja(self):
+        h = nr.RelayHandler.__new__(nr.RelayHandler)
+        h.headers = {"X-Telegram-Init-Data": "x"}
+        with mock.patch.object(nr, "otorisasi_webapp", return_value={"id": 42}):
+            kode, _ = h._api_mini_app("/api/cad/ajukan", {}, {}, "GET")
+            self.assertEqual(kode, 404)
+            kode, isi = h._api_mini_app("/api/cad", {"bulan": ["10"], "tahun": ["2026"]}, {}, "GET")
+            self.assertEqual((kode, isi["kantor"][0]["kantor"]), (200, "A1"))
+
+    def test_rupiah(self):
+        self.assertEqual(nr.rupiah(67_820_000), "Rp 67.820.000")
+        self.assertEqual(nr.rupiah(1234.5), "Rp 1.234,50")
+        self.assertEqual(nr.rupiah(-5), "Rp -5")
+
+
 class TestJobControl(unittest.TestCase):
     def _server(self, fn, validate=None, jadwal=None):
         runner = job_control.JobRunner("load", fn, {"fitur": "load-db"})

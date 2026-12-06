@@ -30,6 +30,11 @@ Endpoint:
   POST /api/schedule -- nyalakan/matikan run terjadwal loader {job, enabled} (butuh initData)
   POST /api/report  -- susun Rekap Bulanan / Laporan Keuangan (jenis) .xlsx lalu
                        kirim ke Telegram (butuh initData)
+  GET  /api/cad     -- AKUMULASI CAD per kantor untuk ?bulan=&tahun= + riwayat
+                       Konsolidasi CAD (butuh initData)
+  POST /api/cad/ajukan -- revisi AKUMULASI CAD {kantor, bulan, tahun, nilai, alasan};
+                       berlaku seketika, diumumkan ke grup (butuh initData)
+  POST /api/cad/batal  -- batalkan satu revisi {id, alasan?} (butuh initData)
   GET  /            -- health check, balas 200 "ok"
 
 Konfigurasi via environment (lihat .env.example):
@@ -67,6 +72,7 @@ from pathlib import Path
 import requests
 from dotenv import load_dotenv
 
+import cad_konsolidasi
 import rekap_masalah
 import report_finance
 import report_summary
@@ -708,6 +714,104 @@ def api_report(body: dict, user: dict) -> dict:
     return {"ok": True, "message": f"{nama} {label} sedang disusun; filenya dikirim ke Telegram."}
 
 
+# ── Mini App: Konsolidasi CAD ───────────────────────────────────────────────
+
+def rupiah(nilai) -> str:
+    """1234567.5 -> 'Rp 1.234.567,50'; desimal ,00 dibuang."""
+    if nilai is None:
+        return "-"
+    teks = f"{float(nilai):,.2f}".replace(",", "_").replace(".", ",").replace("_", ".")
+    return "Rp " + (teks[:-3] if teks.endswith(",00") else teks)
+
+
+def _bulan_tahun(sumber: dict) -> tuple:
+    baku_bulan, baku_tahun = report_summary.bulan_default()
+    try:
+        bulan = int(sumber.get("bulan") or baku_bulan)
+        tahun = int(sumber.get("tahun") or baku_tahun)
+    except (TypeError, ValueError) as exc:
+        raise WebAppError("bulan/tahun harus angka", 400) from exc
+    if not 1 <= bulan <= 12 or not 2000 <= tahun <= 2999:
+        raise WebAppError("bulan/tahun di luar batas", 400)
+    return bulan, tahun
+
+
+def _akumulasi(bulan: int, tahun: int) -> dict:
+    try:
+        return report_finance.akumulasi_per_kantor(bulan, tahun)
+    except report_summary.ReportError as exc:
+        raise WebAppError(str(exc)[:300], 502) from exc
+
+
+def api_cad(query: dict) -> dict:
+    bulan, tahun = _bulan_tahun({k: (v or [None])[0] for k, v in query.items()})
+    kantor = _akumulasi(bulan, tahun)
+    try:
+        riwayat = cad_konsolidasi.riwayat(50)
+    except report_summary.ReportError as exc:
+        raise WebAppError(str(exc)[:300], 502) from exc
+    return {"bulan": bulan, "tahun": tahun,
+            "kantor": [{"kantor": k, **{n: (str(v) if n == "ditarik_finance" and v else v)
+                                        for n, v in isi.items()}}
+                       for k, isi in kantor.items()],
+            "riwayat": riwayat}
+
+
+def api_cad_ajukan(body: dict, user: dict) -> dict:
+    """
+    Revisi AKUMULASI CAD satu kantor untuk satu bulan. Berlaku seketika (tanpa
+    persetujuan) — penggantinya adalah jejak: baris audit di app.cad_konsolidasi
+    dan pengumuman ke grup berisi nilai sebelum -> sesudah dan alasannya.
+    """
+    try:
+        kantor, bulan, tahun, nilai, alasan = cad_konsolidasi.validasi(
+            body.get("kantor"), body.get("bulan"), body.get("tahun"),
+            body.get("nilai"), body.get("alasan"))
+    except ValueError as exc:
+        raise WebAppError(str(exc), 400) from exc
+
+    sekarang = _akumulasi(bulan, tahun)
+    if kantor not in sekarang:
+        raise WebAppError(f"{kantor} tidak punya data keuangan untuk "
+                          f"{report_summary.BULAN_SINGKAT[bulan]} {tahun}.", 400)
+    sebelum = sekarang[kantor]["akumulasi"]
+    try:
+        baris = cad_konsolidasi.ajukan(kantor, bulan, tahun, nilai, alasan,
+                                       oleh=sebut(user), oleh_id=user.get("id"),
+                                       nilai_sebelum=sebelum)
+    except report_summary.ReportError as exc:
+        raise WebAppError(str(exc)[:300], 502) from exc
+
+    label_bulan = f"{report_summary.BULAN_SINGKAT[bulan]} {tahun}"
+    teks = (f"🧾 <b>Konsolidasi CAD {html.escape(kantor)}</b> · {label_bulan}\n"
+            f"AKUMULASI CAD: {rupiah(sebelum)} → <b>{rupiah(nilai)}</b>\n"
+            f"Alasan: {html.escape(alasan)}\n"
+            f"<i>Oleh {html.escape(sebut(user))} lewat Mini App (#{baris['id']}). "
+            f"Berlaku untuk Laporan Keuangan {label_bulan} dan bulan-bulan sesudahnya.</i>")
+    threading.Thread(target=send_telegram, args=(teks,), daemon=True).start()
+    return {"ok": True, "entri": baris,
+            "message": f"AKUMULASI CAD {kantor} {label_bulan} jadi {rupiah(nilai)}."}
+
+
+def api_cad_batal(body: dict, user: dict) -> dict:
+    try:
+        ident = int(body.get("id"))
+    except (TypeError, ValueError) as exc:
+        raise WebAppError("id harus angka", 400) from exc
+    try:
+        baris = cad_konsolidasi.batalkan(ident, sebut(user), body.get("alasan") or "")
+    except ValueError as exc:
+        raise WebAppError(str(exc), 400) from exc
+    except report_summary.ReportError as exc:
+        raise WebAppError(str(exc)[:300], 502) from exc
+    label_bulan = f"{report_summary.BULAN_SINGKAT[baris['bulan']]} {baris['tahun']}"
+    teks = (f"↩️ <b>Konsolidasi CAD {html.escape(baris['kantor_id'])}</b> · {label_bulan} "
+            f"(#{baris['id']}, {rupiah(baris['nilai'])}) <b>dibatalkan</b> oleh "
+            f"{html.escape(sebut(user))} lewat Mini App.")
+    threading.Thread(target=send_telegram, args=(teks,), daemon=True).start()
+    return {"ok": True, "entri": baris, "message": f"Revisi #{baris['id']} dibatalkan."}
+
+
 # ── Bot: perintah dari grup Telegram ────────────────────────────────────────
 
 # Satu-satunya daftar perintah: dipakai untuk /help DAN menu "/" Telegram
@@ -1316,7 +1420,7 @@ class RelayHandler(BaseHTTPRequestHandler):
             return
         self._kirim(200, isi, "text/html; charset=utf-8")
 
-    def _api_mini_app(self, path: str, query: dict, body: dict):
+    def _api_mini_app(self, path: str, query: dict, body: dict, metode: str = "GET"):
         """
         Jalur API panel. Setiap permintaan diverifikasi ulang dari nol —
         tidak ada sesi, tidak ada cookie: initData-lah kredensialnya.
@@ -1333,6 +1437,12 @@ class RelayHandler(BaseHTTPRequestHandler):
                 return 200, api_report(body, user)
             if path == "/api/schedule":
                 return 200, api_schedule(body, user)
+            if path == "/api/cad":
+                return 200, api_cad(query)
+            if path == "/api/cad/ajukan" and metode == "POST":
+                return 200, api_cad_ajukan(body, user)
+            if path == "/api/cad/batal" and metode == "POST":
+                return 200, api_cad_batal(body, user)
             return 404, {"error": f"endpoint tidak dikenal: {path}"}
         except WebAppError as exc:
             if exc.kode in (401, 403):
@@ -1356,7 +1466,7 @@ class RelayHandler(BaseHTTPRequestHandler):
         if path == "/app":
             self._halaman_mini_app()
         elif path.startswith("/api/"):
-            self._json(*self._api_mini_app(path, query, {}))
+            self._json(*self._api_mini_app(path, query, {}, "GET"))
         else:
             self._ok()
 
@@ -1379,7 +1489,7 @@ class RelayHandler(BaseHTTPRequestHandler):
         if not isinstance(body, dict):
             self._json(400, {"error": "body harus berupa object JSON"})
             return
-        self._json(*self._api_mini_app(path, query, body))
+        self._json(*self._api_mini_app(path, query, body, "POST"))
 
     def log_message(self, fmt, *args):  # redam akses-log bawaan yang berisik
         log.debug("%s - %s", self.address_string(), fmt % args)
