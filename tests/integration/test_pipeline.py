@@ -101,7 +101,9 @@ class TestPipeline(unittest.TestCase):
         """One loader run for one office; then pin the pull's timestamp to `waktu`."""
         conn = psycopg2.connect(**DB)
         try:
-            with FakeWebdav({folder: berkas}).pasang(modul):
+            # The loader's clock decides the report month (one pull per month).
+            with FakeWebdav({folder: berkas}).pasang(modul), \
+                    mock.patch.object(modul, "_sekarang", lambda: waktu):
                 hasil = modul.process_source(conn, folder)
         finally:
             conn.close()
@@ -187,10 +189,13 @@ class TestPipeline(unittest.TestCase):
         m("05_A1_capil_september", el_capil, cap("A1"),
           {"data.xlsx": fx.workbook_capil("A1", 9)}, _wib(2026, 9, 29, 15, 5))
         # Airbyte still writing into B2 after the loader took over -> flagged.
+        # Its generation id (-1) is below the loader's, as in production — a stale
+        # Airbyte pull must never become the snapshot, nor be deleted as a
+        # replaced pull (the loader only replaces generations > 0).
         with cls.conn.cursor() as cur:
             cur.execute("""INSERT INTO public.raw_finance_rekap_b2 (_airbyte_raw_id,
                            _airbyte_extracted_at, _airbyte_meta, _airbyte_generation_id, "JENIS",
-                           "TOTAL_100_PERSEN") VALUES ('airbyte-1', %s, '{}', 1, 'NOMINAL IFQ', 5)""",
+                           "TOTAL_100_PERSEN") VALUES ('airbyte-1', %s, '{}', -1, 'NOMINAL IFQ', 5)""",
                         (_wib(2026, 9, 30, 1),))
         m("06_B2_finance_airbyte_aktif", el, fin("B2"),
           {"finance.xlsx": fx.workbook_finance("B2", 9)}, _wib(2026, 9, 30, 10))
@@ -240,6 +245,34 @@ class TestPipeline(unittest.TestCase):
         self.assertEqual(h["04_A1_finance_gagal_simpan"]["masalah"][-1]["jenis"], "gagal_simpan")
         self.assertTrue(h["06_B2_finance_airbyte_aktif"]["tabel"][0].get("airbyte_aktif"))
         assert_golden(self, "integration/loader_results", h)
+
+    def test_koreksi_sebelum_tutup_menggantikan_tarikan(self):
+        # C1 finance fixed on 4 Sep (< 25 Sep) replaces the 29 Aug pull of August.
+        awal = self.hasil_muat["02_C1_finance_agustus"]["tabel"]
+        koreksi = self.hasil_muat["03_C1_finance_agustus_koreksi"]["tabel"]
+        for a, k in zip(awal, koreksi):
+            self.assertEqual(k["status"], "dimuat")
+            self.assertEqual(k["menggantikan"], [a["tarikan"]])
+            self.assertGreater(k["tarikan"], a["tarikan"])
+            sisa = self._query(f'SELECT COUNT(*) AS n FROM public."{a["tabel"]}" '
+                               "WHERE _airbyte_generation_id = %s", (a["tarikan"],))
+            self.assertEqual(sisa[0]["n"], 0)
+
+    def test_satu_tarikan_per_kantor_per_bulan_laporan(self):
+        tabel = [r["table_name"] for r in self._query(
+            "SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' "
+            "AND table_name ~ '^raw_'")]
+        self.assertTrue(tabel)
+        for t in tabel:
+            ganda = self._query(f"""
+                SELECT bulan, COUNT(*) AS n FROM (
+                  SELECT date_trunc('month', (MIN(_airbyte_extracted_at) AT TIME ZONE 'Asia/Jakarta')
+                                             - INTERVAL '24 day') AS bulan
+                  FROM public."{t}"
+                  WHERE _airbyte_meta->>'loader' = 'excel-loader'
+                  GROUP BY _airbyte_generation_id) g
+                GROUP BY 1 HAVING COUNT(*) > 1""")
+            self.assertEqual(ganda, [], t)
 
     def test_tolak_dan_gagal_tidak_mengubah_apa_pun(self):
         self.assertEqual(self.generasi_sebelum_tolak, self.generasi_sesudah_tolak)

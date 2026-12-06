@@ -276,99 +276,11 @@
  "raw_finance_rekap_b2": [
   {
    "DIKELOLA_KANWIL": null,
-   "DISETOR": "Decimal(22900.25)",
-   "JENIS": "CAD ",
-   "PEMBULATAN_SETOR": "Decimal(25000)",
-   "TOTAL_100_PERSEN": null,
-   "gen": 1
-  },
-  {
-   "DIKELOLA_KANWIL": "Decimal(573000)",
-   "DISETOR": "Decimal(1719000.5)",
-   "JENIS": "NOMINAL AQQ",
-   "PEMBULATAN_SETOR": "Decimal(1719000)",
-   "TOTAL_100_PERSEN": "Decimal(2292000)",
-   "gen": 1
-  },
-  {
-   "DIKELOLA_KANWIL": "Decimal(573250)",
-   "DISETOR": "Decimal(1719750.5)",
-   "JENIS": "NOMINAL FDY",
-   "PEMBULATAN_SETOR": "Decimal(1720000)",
-   "TOTAL_100_PERSEN": "Decimal(2293000)",
-   "gen": 1
-  },
-  {
-   "DIKELOLA_KANWIL": "Decimal(572500)",
-   "DISETOR": "Decimal(1717500.5)",
-   "JENIS": "NOMINAL FI",
-   "PEMBULATAN_SETOR": "Decimal(1718000)",
-   "TOTAL_100_PERSEN": "Decimal(2290000)",
-   "gen": 1
-  },
-  {
-   "DIKELOLA_KANWIL": null,
    "DISETOR": null,
    "JENIS": "NOMINAL IFQ",
    "PEMBULATAN_SETOR": null,
    "TOTAL_100_PERSEN": "Decimal(5)",
-   "gen": 1
-  },
-  {
-   "DIKELOLA_KANWIL": "Decimal(573500)",
-   "DISETOR": "Decimal(1720500.5)",
-   "JENIS": "NOMINAL IFQ",
-   "PEMBULATAN_SETOR": "Decimal(1720000)",
-   "TOTAL_100_PERSEN": "Decimal(2294000)",
-   "gen": 1
-  },
-  {
-   "DIKELOLA_KANWIL": "Decimal(573750)",
-   "DISETOR": "Decimal(1721250.5)",
-   "JENIS": "NOMINAL LQT",
-   "PEMBULATAN_SETOR": "Decimal(1721000)",
-   "TOTAL_100_PERSEN": "Decimal(2295000)",
-   "gen": 1
-  },
-  {
-   "DIKELOLA_KANWIL": "Decimal(574000)",
-   "DISETOR": "Decimal(1722000.5)",
-   "JENIS": "NOMINAL SDQ",
-   "PEMBULATAN_SETOR": "Decimal(1722000)",
-   "TOTAL_100_PERSEN": "Decimal(2296000)",
-   "gen": 1
-  },
-  {
-   "DIKELOLA_KANWIL": "Decimal(574250)",
-   "DISETOR": "Decimal(1722750.5)",
-   "JENIS": "NOMINAL SNK",
-   "PEMBULATAN_SETOR": "Decimal(1723000)",
-   "TOTAL_100_PERSEN": "Decimal(2297000)",
-   "gen": 1
-  },
-  {
-   "DIKELOLA_KANWIL": "Decimal(574500)",
-   "DISETOR": "Decimal(1723500.5)",
-   "JENIS": "NOMINAL TDY",
-   "PEMBULATAN_SETOR": "Decimal(1724000)",
-   "TOTAL_100_PERSEN": "Decimal(2298000)",
-   "gen": 1
-  },
-  {
-   "DIKELOLA_KANWIL": "Decimal(572750)",
-   "DISETOR": "Decimal(1718250.5)",
-   "JENIS": "NOMINAL ZF",
-   "PEMBULATAN_SETOR": "Decimal(1718000)",
-   "TOTAL_100_PERSEN": "Decimal(2291000)",
-   "gen": 1
-  },
-  {
-   "DIKELOLA_KANWIL": "Decimal(574750)",
-   "DISETOR": "Decimal(1724250.5)",
-   "JENIS": "NOMINAL ZKT",
-   "PEMBULATAN_SETOR": "Decimal(1724000)",
-   "TOTAL_100_PERSEN": "Decimal(2299000)",
-   "gen": 1
+   "gen": -1
   },
   {
    "DIKELOLA_KANWIL": null,
@@ -376,7 +288,7 @@
    "JENIS": "CAD ",
    "PEMBULATAN_SETOR": "Decimal(25000)",
    "TOTAL_100_PERSEN": null,
-   "gen": 2
+   "gen": 1
   },
   {
    "DIKELOLA_KANWIL": "Decimal(573000)",
@@ -384,7 +296,7 @@
    "JENIS": "NOMINAL AQQ",
    "PEMBULATAN_SETOR": "Decimal(1719000)",
    "TOTAL_100_PERSEN": "Decimal(2292000)",
-   "gen": 2
+   "gen": 1
   },
   {
    "DIKELOLA_KANWIL": "Decimal(573250)",
@@ -392,7 +304,7 @@
    "JENIS": "NOMINAL FDY",
    "PEMBULATAN_SETOR": "Decimal(1720000)",
    "TOTAL_100_PERSEN": "Decimal(2293000)",
-   "gen": 2
+   "gen": 1
   },
   {
    "DIKELOLA_KANWIL": "Decimal(572500)",
@@ -400,7 +312,7 @@
    "JENIS": "NOMINAL FI",
    "PEMBULATAN_SETOR": "Decimal(1718000)",
    "TOTAL_100_PERSEN": "Decimal(2290000)",
-   "gen": 2
+   "gen": 1
   },
   {
    "DIKELOLA_KANWIL": "Decimal(573500)",
@@ -408,7 +320,7 @@
    "JENIS": "NOMINAL IFQ",
    "PEMBULATAN_SETOR": "Decimal(1720000)",
    "TOTAL_100_PERSEN": "Decimal(2294000)",
-   "gen": 2
+   "gen": 1
   },
   {
    "DIKELOLA_KANWIL": "Decimal(573750)",
@@ -416,7 +328,7 @@
    "JENIS": "NOMINAL LQT",
    "PEMBULATAN_SETOR": "Decimal(1721000)",
    "TOTAL_100_PERSEN": "Decimal(2295000)",
-   "gen": 2
+   "gen": 1
   },
   {
    "DIKELOLA_KANWIL": "Decimal(574000)",
@@ -424,7 +336,7 @@
    "JENIS": "NOMINAL SDQ",
    "PEMBULATAN_SETOR": "Decimal(1722000)",
    "TOTAL_100_PERSEN": "Decimal(2296000)",
-   "gen": 2
+   "gen": 1
   },
   {
    "DIKELOLA_KANWIL": "Decimal(574250)",
@@ -432,7 +344,7 @@
    "JENIS": "NOMINAL SNK",
    "PEMBULATAN_SETOR": "Decimal(1723000)",
    "TOTAL_100_PERSEN": "Decimal(2297000)",
-   "gen": 2
+   "gen": 1
   },
   {
    "DIKELOLA_KANWIL": "Decimal(574500)",
@@ -440,7 +352,7 @@
    "JENIS": "NOMINAL TDY",
    "PEMBULATAN_SETOR": "Decimal(1724000)",
    "TOTAL_100_PERSEN": "Decimal(2298000)",
-   "gen": 2
+   "gen": 1
   },
   {
    "DIKELOLA_KANWIL": "Decimal(572750)",
@@ -448,7 +360,7 @@
    "JENIS": "NOMINAL ZF",
    "PEMBULATAN_SETOR": "Decimal(1718000)",
    "TOTAL_100_PERSEN": "Decimal(2291000)",
-   "gen": 2
+   "gen": 1
   },
   {
    "DIKELOLA_KANWIL": "Decimal(574750)",
@@ -456,7 +368,7 @@
    "JENIS": "NOMINAL ZKT",
    "PEMBULATAN_SETOR": "Decimal(1724000)",
    "TOTAL_100_PERSEN": "Decimal(2299000)",
-   "gen": 2
+   "gen": 1
   }
  ],
  "raw_finance_rekap_c1": [
@@ -555,94 +467,6 @@
    "PEMBULATAN_SETOR": "Decimal(2384000)",
    "TOTAL_100_PERSEN": "Decimal(3179000)",
    "gen": 1
-  },
-  {
-   "DIKELOLA_KANWIL": null,
-   "DISETOR": "Decimal(31800.25)",
-   "JENIS": "CAD ",
-   "PEMBULATAN_SETOR": "Decimal(30000)",
-   "TOTAL_100_PERSEN": null,
-   "gen": 2
-  },
-  {
-   "DIKELOLA_KANWIL": "Decimal(795500)",
-   "DISETOR": "Decimal(2386500.5)",
-   "JENIS": "NOMINAL AQQ",
-   "PEMBULATAN_SETOR": "Decimal(2386000)",
-   "TOTAL_100_PERSEN": "Decimal(3182000)",
-   "gen": 2
-  },
-  {
-   "DIKELOLA_KANWIL": "Decimal(795750)",
-   "DISETOR": "Decimal(2387250.5)",
-   "JENIS": "NOMINAL FDY",
-   "PEMBULATAN_SETOR": "Decimal(2387000)",
-   "TOTAL_100_PERSEN": "Decimal(3183000)",
-   "gen": 2
-  },
-  {
-   "DIKELOLA_KANWIL": "Decimal(795000)",
-   "DISETOR": "Decimal(2385000.5)",
-   "JENIS": "NOMINAL FI",
-   "PEMBULATAN_SETOR": "Decimal(2385000)",
-   "TOTAL_100_PERSEN": "Decimal(3180000)",
-   "gen": 2
-  },
-  {
-   "DIKELOLA_KANWIL": "Decimal(796000)",
-   "DISETOR": "Decimal(2388000.5)",
-   "JENIS": "NOMINAL IFQ",
-   "PEMBULATAN_SETOR": "Decimal(2388000)",
-   "TOTAL_100_PERSEN": "Decimal(3184000)",
-   "gen": 2
-  },
-  {
-   "DIKELOLA_KANWIL": "Decimal(796250)",
-   "DISETOR": "Decimal(2388750.5)",
-   "JENIS": "NOMINAL LQT",
-   "PEMBULATAN_SETOR": "Decimal(2389000)",
-   "TOTAL_100_PERSEN": "Decimal(3185000)",
-   "gen": 2
-  },
-  {
-   "DIKELOLA_KANWIL": "Decimal(796500)",
-   "DISETOR": "Decimal(2389500.5)",
-   "JENIS": "NOMINAL SDQ",
-   "PEMBULATAN_SETOR": "Decimal(2390000)",
-   "TOTAL_100_PERSEN": "Decimal(3186000)",
-   "gen": 2
-  },
-  {
-   "DIKELOLA_KANWIL": "Decimal(796750)",
-   "DISETOR": "Decimal(2390250.5)",
-   "JENIS": "NOMINAL SNK",
-   "PEMBULATAN_SETOR": "Decimal(2390000)",
-   "TOTAL_100_PERSEN": "Decimal(3187000)",
-   "gen": 2
-  },
-  {
-   "DIKELOLA_KANWIL": "Decimal(797000)",
-   "DISETOR": "Decimal(2391000.5)",
-   "JENIS": "NOMINAL TDY",
-   "PEMBULATAN_SETOR": "Decimal(2391000)",
-   "TOTAL_100_PERSEN": "Decimal(3188000)",
-   "gen": 2
-  },
-  {
-   "DIKELOLA_KANWIL": "Decimal(795250)",
-   "DISETOR": "Decimal(2385750.5)",
-   "JENIS": "NOMINAL ZF",
-   "PEMBULATAN_SETOR": "Decimal(2386000)",
-   "TOTAL_100_PERSEN": "Decimal(3181000)",
-   "gen": 2
-  },
-  {
-   "DIKELOLA_KANWIL": "Decimal(797250)",
-   "DISETOR": "Decimal(2391750.5)",
-   "JENIS": "NOMINAL ZKT",
-   "PEMBULATAN_SETOR": "Decimal(2392000)",
-   "TOTAL_100_PERSEN": "Decimal(3189000)",
-   "gen": 2
   },
   {
    "DIKELOLA_KANWIL": null,
@@ -1023,78 +847,6 @@
    "TUNAI_ZF": "Decimal(15)",
    "TUNAI_ZKT": "Decimal(39)",
    "gen": 1
-  },
-  {
-   "INSTANSI": "INST-A",
-   "NOMINAL_AQQ": "Decimal(120000)",
-   "NOMINAL_FDY": "Decimal(130000)",
-   "NOMINAL_FI": "Decimal(100000)",
-   "NOMINAL_IFQ": "Decimal(140000)",
-   "NOMINAL_LQT": "Decimal(150000)",
-   "NOMINAL_SDQ": "Decimal(160000)",
-   "NOMINAL_SNK": "Decimal(170000)",
-   "NOMINAL_TDY": "Decimal(180000)",
-   "NOMINAL_ZF": "Decimal(110000)",
-   "NOMINAL_ZKT": "Decimal(190000)",
-   "TUNAI_AQQ": "Decimal(12)",
-   "TUNAI_FDY": "Decimal(13)",
-   "TUNAI_FI": "Decimal(10)",
-   "TUNAI_IFQ": "Decimal(14)",
-   "TUNAI_LQT": "Decimal(15)",
-   "TUNAI_SDQ": "Decimal(16)",
-   "TUNAI_SNK": "Decimal(17)",
-   "TUNAI_TDY": "Decimal(18)",
-   "TUNAI_ZF": "Decimal(11)",
-   "TUNAI_ZKT": "Decimal(19)",
-   "gen": 2
-  },
-  {
-   "INSTANSI": "INST-B",
-   "NOMINAL_AQQ": "Decimal(150000)",
-   "NOMINAL_FDY": "Decimal(170000)",
-   "NOMINAL_FI": "Decimal(110000)",
-   "NOMINAL_IFQ": "Decimal(190000)",
-   "NOMINAL_LQT": "Decimal(210000)",
-   "NOMINAL_SDQ": "Decimal(230000)",
-   "NOMINAL_SNK": "Decimal(250000)",
-   "NOMINAL_TDY": "Decimal(270000)",
-   "NOMINAL_ZF": "Decimal(130000)",
-   "NOMINAL_ZKT": "Decimal(290000)",
-   "TUNAI_AQQ": "Decimal(15)",
-   "TUNAI_FDY": "Decimal(17)",
-   "TUNAI_FI": "Decimal(11)",
-   "TUNAI_IFQ": "Decimal(19)",
-   "TUNAI_LQT": "Decimal(21)",
-   "TUNAI_SDQ": "Decimal(23)",
-   "TUNAI_SNK": "Decimal(25)",
-   "TUNAI_TDY": "Decimal(27)",
-   "TUNAI_ZF": "Decimal(13)",
-   "TUNAI_ZKT": "Decimal(29)",
-   "gen": 2
-  },
-  {
-   "INSTANSI": "KPJ1",
-   "NOMINAL_AQQ": "Decimal(180000)",
-   "NOMINAL_FDY": "Decimal(210000)",
-   "NOMINAL_FI": "Decimal(120000)",
-   "NOMINAL_IFQ": "Decimal(240000)",
-   "NOMINAL_LQT": "Decimal(270000)",
-   "NOMINAL_SDQ": "Decimal(300000)",
-   "NOMINAL_SNK": "Decimal(330000)",
-   "NOMINAL_TDY": "Decimal(360000)",
-   "NOMINAL_ZF": "Decimal(150000)",
-   "NOMINAL_ZKT": "Decimal(390000)",
-   "TUNAI_AQQ": "Decimal(18)",
-   "TUNAI_FDY": "Decimal(21)",
-   "TUNAI_FI": "Decimal(12)",
-   "TUNAI_IFQ": "Decimal(24)",
-   "TUNAI_LQT": "Decimal(27)",
-   "TUNAI_SDQ": "Decimal(30)",
-   "TUNAI_SNK": "Decimal(33)",
-   "TUNAI_TDY": "Decimal(36)",
-   "TUNAI_ZF": "Decimal(15)",
-   "TUNAI_ZKT": "Decimal(39)",
-   "gen": 2
   }
  ],
  "raw_finance_rincian_c1": [
@@ -1169,78 +921,6 @@
    "TUNAI_ZF": "Decimal(13)",
    "TUNAI_ZKT": "Decimal(37)",
    "gen": 1
-  },
-  {
-   "INSTANSI": "INST-A",
-   "NOMINAL_AQQ": "Decimal(110000)",
-   "NOMINAL_FDY": "Decimal(120000)",
-   "NOMINAL_FI": "Decimal(90000)",
-   "NOMINAL_IFQ": "Decimal(130000)",
-   "NOMINAL_LQT": "Decimal(140000)",
-   "NOMINAL_SDQ": "Decimal(150000)",
-   "NOMINAL_SNK": "Decimal(160000)",
-   "NOMINAL_TDY": "Decimal(170000)",
-   "NOMINAL_ZF": "Decimal(100000)",
-   "NOMINAL_ZKT": "Decimal(180000)",
-   "TUNAI_AQQ": "Decimal(11)",
-   "TUNAI_FDY": "Decimal(12)",
-   "TUNAI_FI": "Decimal(9)",
-   "TUNAI_IFQ": "Decimal(13)",
-   "TUNAI_LQT": "Decimal(14)",
-   "TUNAI_SDQ": "Decimal(15)",
-   "TUNAI_SNK": "Decimal(16)",
-   "TUNAI_TDY": "Decimal(17)",
-   "TUNAI_ZF": "Decimal(10)",
-   "TUNAI_ZKT": "Decimal(18)",
-   "gen": 2
-  },
-  {
-   "INSTANSI": "INST-B",
-   "NOMINAL_AQQ": "Decimal(140000)",
-   "NOMINAL_FDY": "Decimal(160000)",
-   "NOMINAL_FI": "Decimal(100000)",
-   "NOMINAL_IFQ": "Decimal(180000)",
-   "NOMINAL_LQT": "Decimal(200000)",
-   "NOMINAL_SDQ": "Decimal(220000)",
-   "NOMINAL_SNK": "Decimal(240000)",
-   "NOMINAL_TDY": "Decimal(260000)",
-   "NOMINAL_ZF": "Decimal(120000)",
-   "NOMINAL_ZKT": "Decimal(280000)",
-   "TUNAI_AQQ": "Decimal(14)",
-   "TUNAI_FDY": "Decimal(16)",
-   "TUNAI_FI": "Decimal(10)",
-   "TUNAI_IFQ": "Decimal(18)",
-   "TUNAI_LQT": "Decimal(20)",
-   "TUNAI_SDQ": "Decimal(22)",
-   "TUNAI_SNK": "Decimal(24)",
-   "TUNAI_TDY": "Decimal(26)",
-   "TUNAI_ZF": "Decimal(12)",
-   "TUNAI_ZKT": "Decimal(28)",
-   "gen": 2
-  },
-  {
-   "INSTANSI": "KPJ1",
-   "NOMINAL_AQQ": "Decimal(170000)",
-   "NOMINAL_FDY": "Decimal(200000)",
-   "NOMINAL_FI": "Decimal(110000)",
-   "NOMINAL_IFQ": "Decimal(230000)",
-   "NOMINAL_LQT": "Decimal(260000)",
-   "NOMINAL_SDQ": "Decimal(290000)",
-   "NOMINAL_SNK": "Decimal(320000)",
-   "NOMINAL_TDY": "Decimal(350000)",
-   "NOMINAL_ZF": "Decimal(140000)",
-   "NOMINAL_ZKT": "Decimal(380000)",
-   "TUNAI_AQQ": "Decimal(17)",
-   "TUNAI_FDY": "Decimal(20)",
-   "TUNAI_FI": "Decimal(11)",
-   "TUNAI_IFQ": "Decimal(23)",
-   "TUNAI_LQT": "Decimal(26)",
-   "TUNAI_SDQ": "Decimal(29)",
-   "TUNAI_SNK": "Decimal(32)",
-   "TUNAI_TDY": "Decimal(35)",
-   "TUNAI_ZF": "Decimal(14)",
-   "TUNAI_ZKT": "Decimal(38)",
-   "gen": 2
   },
   {
    "INSTANSI": "INST-A",

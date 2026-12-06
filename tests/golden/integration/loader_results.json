@@ -328,12 +328,18 @@
   "tabel": [
    {
     "baris": 11,
+    "menggantikan": [
+     2
+    ],
     "status": "dimuat",
     "tabel": "raw_finance_rekap_c1",
     "tarikan": 3
    },
    {
     "baris": 3,
+    "menggantikan": [
+     2
+    ],
     "status": "dimuat",
     "tabel": "raw_finance_rincian_c1",
     "tarikan": 3
@@ -502,15 +508,15 @@
    {
     "airbyte_aktif": true,
     "baris": 11,
-    "status": "dimuat",
+    "status": "tidak berubah",
     "tabel": "raw_finance_rekap_b2",
-    "tarikan": 2
+    "tarikan": 1
    },
    {
     "baris": 3,
-    "status": "dimuat",
+    "status": "tidak berubah",
     "tabel": "raw_finance_rincian_b2",
-    "tarikan": 2
+    "tarikan": 1
    }
   ]
  },

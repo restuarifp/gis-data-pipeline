@@ -52,7 +52,7 @@ import sys
 import time
 import uuid
 import xml.etree.ElementTree as ET
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import PurePosixPath
 from urllib.parse import unquote, urlparse
@@ -106,10 +106,26 @@ DB = {
 }
 DB_SCHEMA = os.getenv("LOAD_DB_SCHEMA", "public")
 
-# Zona untuk batas bulan pada aturan "lewati kalau tidak berubah" (lihat
-# _muat_dataset). Sama dengan zona Laporan Rekap Bulanan supaya "bulan ini"
-# berarti hal yang sama di dua tempat.
+# Zona untuk batas bulan laporan di _muat_dataset (satu tarikan per bulan
+# laporan). Sama dengan zona Laporan Rekap Bulanan supaya "bulan ini" berarti
+# hal yang sama di dua tempat.
 TIMEZONE = os.getenv("LOAD_TIMEZONE") or os.getenv("REPORT_TIMEZONE") or "Asia/Jakarta"
+
+# Tanggal tutup bulan laporan — env & arti sama dengan report_summary.TANGGAL_TUTUP:
+# tarikan pada waktu t (jam lokal) milik bulan laporan X bila t jatuh di
+# [tgl TUTUP bulan X, tgl TUTUP bulan X+1). Contoh tutup 25: data November masih
+# boleh diperbarui kantor sampai 24 Desember. Loader menyimpan SATU tarikan per
+# kantor per bulan laporan (lihat _muat_dataset).
+TANGGAL_TUTUP = int(os.getenv("REPORT_CUTOFF_DAY",
+                              os.getenv("REPORT_FINANCE_CUTOFF_DAY", "25")))
+if not 1 <= TANGGAL_TUTUP <= 28:
+    raise ValueError(f"REPORT_CUTOFF_DAY harus 1-28, bukan {TANGGAL_TUTUP}")
+GESER_HARI = TANGGAL_TUTUP - 1
+
+
+def _sekarang() -> datetime:
+    """Waktu tarikan. Satu fungsi supaya tes bisa memajukan jam."""
+    return datetime.now(timezone.utc)
 
 # Penanda baris yang ditulis loader ini di _airbyte_meta — membedakannya dari
 # tarikan Airbyte lama, dan dipakai untuk mendeteksi Airbyte yang masih aktif.
@@ -628,34 +644,51 @@ def _pastikan_tabel(cur, tabel: str, kontrak: dict) -> None:
 
 def _muat_dataset(cur, tabel: str, kontrak: dict, baris: list[dict], meta: dict) -> dict:
     """
-    Tambahkan satu tarikan ke tabel raw. Kembalikan ringkasan untuk laporan.
+    Simpan tarikan kantor ini untuk bulan laporan berjalan. Kembalikan ringkasan.
 
-    Dilewati bila isi datanya sama dengan tarikan terakhir DAN tarikan itu sudah
-    terjadi di bulan berjalan: run per jam tidak lagi menggandakan data yang
-    sama (masalah mode Append Airbyte), tapi setiap bulan tetap punya minimal
-    satu tarikan sendiri, sehingga potret Rekap Bulanan tidak perlu "meminjam"
-    tarikan bulan sebelumnya.
+    SATU tarikan per kantor per bulan laporan (tanggal tutup TANGGAL_TUTUP, lihat
+    atas): isi file yang berubah sebelum tanggal tutup MENGGANTIKAN tarikan bulan
+    laporan itu (tarikan lama dihapus, yang baru dapat generation id MAX + 1),
+    bukan menambah tarikan. Laporan memotret "tarikan terakhir sebelum tgl tutup",
+    jadi hasilnya sama dengan aturan Append lama, tanpa tumpukan tarikan antara.
+
+    Dilewati ("tidak berubah") bila isi datanya sama dengan tarikan terakhir DAN
+    tarikan itu milik bulan laporan berjalan. Bulan laporan baru selalu dapat
+    tarikan sendiri walau isinya sama, supaya potret tiap bulan tidak perlu
+    "meminjam" tarikan bulan sebelumnya.
+
+    Generation 0 (saldo awal CAD, waktu epoch) tidak pernah dihapus.
     """
     ident = sql.Identifier(DB_SCHEMA, tabel)
     _pastikan_tabel(cur, tabel, kontrak)
     # Satu penulis per tabel sampai commit — generation id dihitung dari MAX.
     cur.execute(sql.SQL("LOCK TABLE {} IN SHARE ROW EXCLUSIVE MODE").format(ident))
 
+    sekarang = _sekarang()
     cur.execute(sql.SQL("""
-        WITH akhir AS (SELECT MAX(_airbyte_generation_id) AS gen FROM {t})
+        WITH akhir AS (SELECT MAX(_airbyte_generation_id) AS gen FROM {t}),
+        tarikan AS (
+            SELECT _airbyte_generation_id AS gen
+              FROM {t}
+             WHERE _airbyte_generation_id > 0
+             GROUP BY 1
+            HAVING MIN(_airbyte_extracted_at) > TIMESTAMPTZ '1970-01-02 00:00:00+00'
+               AND date_trunc('month', (MIN(_airbyte_extracted_at) AT TIME ZONE %(tz)s)
+                                       - %(geser)s * INTERVAL '1 day')
+                 = date_trunc('month', (%(sekarang)s::timestamptz AT TIME ZONE %(tz)s)
+                                       - %(geser)s * INTERVAL '1 day'))
         SELECT a.gen,
                (SELECT r._airbyte_meta->>'sha256' FROM {t} r
                  WHERE r._airbyte_generation_id = a.gen LIMIT 1),
-               (SELECT date_trunc('month', MIN(r._airbyte_extracted_at) AT TIME ZONE %(tz)s)
-                     = date_trunc('month', now() AT TIME ZONE %(tz)s)
-                  FROM {t} r WHERE r._airbyte_generation_id = a.gen),
+               (SELECT COALESCE(array_agg(gen ORDER BY gen), '{{}}') FROM tarikan),
                (SELECT COUNT(*) FROM {t} r
                  WHERE r._airbyte_meta->>'loader' IS NULL
                    AND r._airbyte_extracted_at > (
                        SELECT MAX(x._airbyte_extracted_at) FROM {t} x
                         WHERE x._airbyte_meta->>'loader' = %(penanda)s))
-        FROM akhir a""").format(t=ident), {"tz": TIMEZONE, "penanda": PENANDA_LOADER})
-    gen_akhir, sidik_akhir, bulan_sama, baris_airbyte = cur.fetchone()
+        FROM akhir a""").format(t=ident),
+        {"tz": TIMEZONE, "geser": GESER_HARI, "sekarang": sekarang, "penanda": PENANDA_LOADER})
+    gen_akhir, sidik_akhir, gen_bulan_ini, baris_airbyte = cur.fetchone()
 
     ringkasan = {"tabel": tabel, "baris": len(baris)}
     if baris_airbyte:
@@ -665,7 +698,7 @@ def _muat_dataset(cur, tabel: str, kontrak: dict, baris: list[dict], meta: dict)
         log.warning("    ⚠ %s: %d baris baru dari Airbyte setelah muatan loader — "
                     "matikan koneksi Airbyte %s kantor ini.", tabel, baris_airbyte, LOADER_DATASET)
 
-    if sidik_akhir == meta["sha256"] and bulan_sama:
+    if sidik_akhir == meta["sha256"] and gen_akhir in gen_bulan_ini:
         ringkasan["status"] = "tidak berubah"
         ringkasan["tarikan"] = gen_akhir
         return ringkasan
@@ -673,10 +706,15 @@ def _muat_dataset(cur, tabel: str, kontrak: dict, baris: list[dict], meta: dict)
     gen = (gen_akhir or 0) + 1
     kolom = kontrak["teks"] + kontrak["angka"]
     nilai = [
-        (str(uuid.uuid4()), Json(meta), gen, *[r[k] for k in kolom])
+        (str(uuid.uuid4()), sekarang, Json(meta), gen, *[r[k] for k in kolom])
         for r in baris
     ]
     if nilai:
+        if gen_bulan_ini:
+            # Koreksi sebelum tanggal tutup: tarikan bulan laporan ini diganti.
+            cur.execute(sql.SQL("DELETE FROM {} WHERE _airbyte_generation_id = ANY(%s)")
+                        .format(ident), (list(gen_bulan_ini),))
+            ringkasan["menggantikan"] = list(gen_bulan_ini)
         execute_values(
             cur,
             sql.SQL("INSERT INTO {} (_airbyte_raw_id, _airbyte_extracted_at, _airbyte_meta, "
@@ -684,9 +722,9 @@ def _muat_dataset(cur, tabel: str, kontrak: dict, baris: list[dict], meta: dict)
                 ident, sql.SQL(", ").join(map(sql.Identifier, kolom))
             ).as_string(cur),
             nilai,
-            # now() = waktu mulai transaksi: sama untuk semua baris satu tarikan,
-            # jadi ditarik_pada di hist_pulls tidak terpecah.
-            template="(%s, now(), %s, %s" + ", %s" * len(kolom) + ")",
+            # Satu `sekarang` untuk semua baris satu tarikan, jadi ditarik_pada
+            # di hist_pulls tidak terpecah.
+            template="(%s, %s, %s, %s" + ", %s" * len(kolom) + ")",
         )
     ringkasan["status"] = "dimuat"
     ringkasan["tarikan"] = gen
@@ -884,9 +922,11 @@ def process_source(conn, source_path: str) -> dict:
                     tabel = kontrak[kunci]["tabel"].format(kantor=kantor_id)
                     r = _muat_dataset(cur, tabel, kontrak[kunci], baris, meta)
                     hasil["tabel"].append(r)
-                    log.info("    %s %s: %s (%d baris, tarikan #%s)",
+                    log.info("    %s %s: %s (%d baris, tarikan #%s%s)",
                              "✓" if r["status"] == "dimuat" else "=",
-                             tabel, r["status"], r["baris"], r["tarikan"])
+                             tabel, r["status"], r["baris"], r["tarikan"],
+                             ", menggantikan #" + ",#".join(map(str, r["menggantikan"]))
+                             if r.get("menggantikan") else "")
     except Exception as exc:
         log.error("  ✗ Gagal menulis — tidak ada tabel kantor ini yang berubah.", exc_info=True)
         hasil["tabel"] = []
