@@ -138,9 +138,9 @@ class UjungKeUjung(unittest.TestCase):
         import psycopg2
         self.conn = psycopg2.connect(host=os.environ["TEST_DB_HOST"],
                                      port=int(os.getenv("TEST_DB_PORT", "5432")),
-                                     dbname=os.getenv("TEST_DB_NAME", "postgres"),
-                                     user=os.getenv("TEST_DB_USER", "postgres"),
-                                     password=os.getenv("TEST_DB_PASSWORD", "postgres"))
+                                     dbname=os.getenv("TEST_DB_NAME", "capil_db"),
+                                     user=os.getenv("TEST_DB_USER", "admin"),
+                                     password=os.getenv("TEST_DB_PASSWORD", "password123"))
         self.schema = f"tes_{uuid.uuid4().hex[:8]}"
         with self.conn, self.conn.cursor() as cur:
             cur.execute(f"CREATE SCHEMA {self.schema}")
