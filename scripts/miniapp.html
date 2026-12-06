@@ -150,6 +150,32 @@
     transition: transform .22s ease, opacity .22s ease; z-index: 20;
   }
   .toast.show { transform: translate(-50%, 0); opacity: .95; }
+
+  /* ── Konsolidasi CAD ─────────────────────────────────────────────────── */
+  textarea {
+    width: 100%; padding: 10px 12px; font: inherit; font-size: 14px; resize: vertical;
+    color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+  }
+  textarea:focus { outline: 2px solid var(--link); outline-offset: -1px; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .duo label.field { margin-top: 12px; }
+  table.cad { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+  table.cad th { text-align: left; font-weight: 500; color: var(--muted); font-size: 12px;
+                 padding: 4px 6px; border-bottom: 1px solid var(--line); }
+  table.cad td { padding: 7px 6px; border-bottom: 1px solid var(--line); }
+  table.cad td.num, table.cad th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.cad tr { cursor: pointer; }
+  table.cad tr.pilih td { background: color-mix(in srgb, var(--btn) 12%, transparent); }
+  .tag { font-size: 10.5px; font-weight: 600; padding: 1px 6px; border-radius: 999px; margin-left: 4px;
+         background: color-mix(in srgb, var(--warn) 20%, transparent); color: var(--warn); }
+  .riw { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .riw:last-child { border-bottom: 0; }
+  .riw .head { display: flex; gap: 8px; align-items: baseline; }
+  .riw .head b { font-weight: 600; }
+  .riw .head .grow { flex: 1; }
+  .riw .sub { margin-top: 2px; }
+  .riw.batal { opacity: .55; }
+  .riw.batal .nilai { text-decoration: line-through; }
 </style>
 </head>
 <body>
@@ -162,6 +188,7 @@
 <div class="tabs" role="tablist">
   <button role="tab" data-tab="status"  aria-selected="true">Status</button>
   <button role="tab" data-tab="run"     aria-selected="false">Jalankan</button>
+  <button role="tab" data-tab="cad"     aria-selected="false">CAD</button>
   <button role="tab" data-tab="logs"    aria-selected="false">Log</button>
 </div>
 
@@ -223,6 +250,37 @@
     <button class="action" id="rep-fin">💰 Laporan keuangan</button>
   </div>
 
+</section>
+
+<section id="tab-cad" hidden>
+  <div class="card">
+    <div class="top"><h2>Konsolidasi CAD</h2><span class="pill" id="pill-cad">—</span></div>
+    <div class="sub">Revisi AKUMULASI CAD kantor untuk satu bulan (konversi, koreksi
+      pembukuan, dll.). Berlaku seketika untuk Laporan Keuangan bulan itu dan
+      seterusnya: bulan berikutnya = nilai revisi + PEMBULATAN CAD bulan-bulan
+      sesudahnya. Setiap revisi diumumkan ke grup dan tercatat di riwayat.</div>
+    <div class="duo">
+      <div><label class="field" for="cad-bulan">Bulan</label><select id="cad-bulan"></select></div>
+      <div><label class="field" for="cad-tahun">Tahun</label><select id="cad-tahun"></select></div>
+    </div>
+    <div id="cad-tabel"><div class="skeleton" style="margin-top:12px"></div></div>
+
+    <label class="field" for="cad-kantor">Kantor</label>
+    <select id="cad-kantor"></select>
+    <label class="field" for="cad-nilai">AKUMULASI CAD baru (Rp)</label>
+    <input type="text" id="cad-nilai" inputmode="decimal" autocomplete="off"
+           placeholder="mis. 67.820.000 atau 67820000,50">
+    <div class="sub" id="cad-selisih" style="margin-top:6px"></div>
+    <label class="field" for="cad-alasan">Alasan</label>
+    <textarea id="cad-alasan" rows="3" maxlength="500"
+              placeholder="mis. konversi saldo CAD lama ke rekening baru"></textarea>
+    <button class="action" id="cad-kirim" disabled>💾 Simpan revisi</button>
+  </div>
+
+  <div class="card">
+    <div class="top"><h2>Riwayat revisi</h2></div>
+    <div id="cad-riwayat"><div class="empty">memuat…</div></div>
+  </div>
 </section>
 
 <section id="tab-logs" hidden>
@@ -586,6 +644,162 @@ function syncMainButton() {
   mb.show();
 }
 
+/* ── Konsolidasi CAD ─────────────────────────────────────────────────── */
+let cad = null, cadKirim = false, cadMuatKe = 0;
+
+const rupiah = (v) => {
+  if (v === null || v === undefined) return "-";
+  const n = Number(v);
+  return "Rp " + n.toLocaleString("id-ID", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
+                                              maximumFractionDigits: 2 });
+};
+
+/* "67.820.000", "67820000,50", "Rp 1.234,5", "67820000.5" -> "67820000.50"-ish
+   string; null kalau bukan angka. Titik = ribuan kecuali satu-satunya pemisah
+   dengan 1-2 digit di belakangnya (gaya desimal Inggris). */
+function parseRupiah(teks) {
+  let s = String(teks || "").replace(/rp/i, "").replace(/\s/g, "");
+  if (!s) return null;
+  const neg = s.startsWith("-");
+  if (neg) s = s.slice(1);
+  if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+  else if (/^\d+\.\d{1,2}$/.test(s)) { /* desimal bertitik */ }
+  else s = s.replace(/\./g, "");
+  if (!/^\d+(\.\d{1,2})?$/.test(s)) return null;
+  return (neg ? "-" : "") + s;
+}
+
+function isiBulanCad() {
+  const bln = $("#cad-bulan"), thn = $("#cad-tahun");
+  if (bln.options.length) return;
+  const rep = state.report || {};
+  bln.innerHTML = NAMA_BULAN.map((n, i) => `<option value="${i + 1}">${esc(n)}</option>`).join("");
+  const ini = rep.tahun || new Date().getFullYear();
+  let opsi = "";
+  for (let t = ini; t >= ini - 4; t--) opsi += `<option value="${t}">${t}</option>`;
+  thn.innerHTML = opsi;
+  bln.value = String(rep.bulan || new Date().getMonth() || 12);
+  thn.value = String(ini);
+}
+
+async function muatCad() {
+  if (fatal) return;
+  isiBulanCad();
+  const ke = ++cadMuatKe;
+  const pill = $("#pill-cad");
+  pill.textContent = "memuat"; pill.className = "pill run";
+  try {
+    const d = await api(`cad?bulan=${$("#cad-bulan").value}&tahun=${$("#cad-tahun").value}`);
+    if (ke !== cadMuatKe) return;           // pilihan bulan sudah berubah lagi
+    cad = d;
+    pill.textContent = d.kantor.length + " kantor"; pill.className = "pill ok";
+    renderCad();
+  } catch (e) {
+    if (fatal || ke !== cadMuatKe) return;
+    pill.textContent = "gagal"; pill.className = "pill err";
+    $("#cad-tabel").innerHTML = `<div class="empty">Gagal memuat: ${esc(e.message)}</div>`;
+  }
+}
+
+function renderCad() {
+  const d = cad;
+  if (!d) return;
+  const sel = $("#cad-kantor");
+  const lama = sel.value;
+  if (!d.kantor.length) {
+    $("#cad-tabel").innerHTML = `<div class="empty">Belum ada data keuangan untuk
+      ${esc(NAMA_BULAN[d.bulan - 1])} ${d.tahun}.</div>`;
+    sel.innerHTML = "";
+  } else {
+    $("#cad-tabel").innerHTML = `<table class="cad"><thead><tr><th>Kantor</th>
+        <th class="num">Pembulatan CAD</th><th class="num">Akumulasi CAD</th></tr></thead><tbody>` +
+      d.kantor.map((k) => `<tr data-k="${esc(k.kantor)}" class="${k.kantor === lama ? "pilih" : ""}">
+          <td><b>${esc(k.kantor)}</b>${k.dikonsolidasi ? '<span class="tag">revisi</span>' : ""}</td>
+          <td class="num">${esc(rupiah(k.pemb_cad))}</td>
+          <td class="num">${esc(rupiah(k.akumulasi))}</td></tr>`).join("") + "</tbody></table>";
+    sel.innerHTML = `<option value="">— pilih kantor —</option>` +
+      d.kantor.map((k) => `<option value="${esc(k.kantor)}">${esc(k.kantor)} · ${esc(rupiah(k.akumulasi))}</option>`).join("");
+    sel.value = d.kantor.some((k) => k.kantor === lama) ? lama : "";
+    $$("#cad-tabel tr[data-k]").forEach((tr) => tr.addEventListener("click", () => {
+      buzz(); sel.value = tr.dataset.k; cekFormCad();
+      $$("#cad-tabel tr[data-k]").forEach((x) => x.classList.toggle("pilih", x === tr));
+    }));
+  }
+
+  const riw = d.riwayat || [];
+  $("#cad-riwayat").innerHTML = !riw.length ? `<div class="empty">Belum ada revisi.</div>`
+    : riw.map((r) => {
+      const status = r.dibatalkan_pada ? "dibatalkan" : r.berlaku ? "berlaku" : "tergantikan";
+      const cls = status === "berlaku" ? "ok" : status === "dibatalkan" ? "err" : "";
+      return `<div class="riw ${r.dibatalkan_pada ? "batal" : ""}">
+        <div class="head"><b>${esc(r.kantor_id)}</b>
+          <span>${esc(NAMA_BULAN[r.bulan - 1])} ${r.tahun}</span>
+          <span class="grow"></span><span class="pill ${cls}">${status}</span></div>
+        <div class="sub"><span class="nilai">${esc(rupiah(r.nilai_sebelum))} → <b>${esc(rupiah(r.nilai))}</b></span></div>
+        <div class="sub">${esc(r.alasan)}</div>
+        <div class="sub">#${r.id} · ${esc(r.diajukan_oleh)} · ${esc(kapan(r.dibuat_pada))}
+          ${r.dibatalkan_pada ? " · dibatalkan " + esc(r.dibatalkan_oleh || "") + " " + esc(kapan(r.dibatalkan_pada)) : ""}</div>
+        ${r.dibatalkan_pada ? "" : `<button class="ghost" data-batal="${r.id}" style="margin-top:6px">Batalkan</button>`}
+      </div>`;
+    }).join("");
+  $$("#cad-riwayat [data-batal]").forEach((b) =>
+    b.addEventListener("click", () => { buzz(); batalCad(Number(b.dataset.batal)); }));
+  cekFormCad();
+}
+
+function cekFormCad() {
+  const k = (cad && cad.kantor.find((x) => x.kantor === $("#cad-kantor").value)) || null;
+  const nilai = parseRupiah($("#cad-nilai").value);
+  const alasan = $("#cad-alasan").value.trim();
+  const info = $("#cad-selisih");
+  if ($("#cad-nilai").value.trim() && nilai === null) {
+    info.innerHTML = `<span style="color:var(--err)">Bukan angka rupiah yang valid.</span>`;
+  } else if (k && nilai !== null) {
+    const selisih = Number(nilai) - k.akumulasi;
+    info.textContent = `Sekarang ${rupiah(k.akumulasi)} → ${rupiah(Number(nilai))} (selisih ${selisih >= 0 ? "+" : ""}${rupiah(selisih)})`;
+  } else {
+    info.textContent = k ? `Sekarang ${rupiah(k.akumulasi)}` : "";
+  }
+  $("#cad-kirim").disabled = cadKirim || !k || nilai === null || alasan.length < 5;
+}
+
+async function kirimCad() {
+  if (cadKirim || !cad) return;
+  const kantor = $("#cad-kantor").value;
+  const nilai = parseRupiah($("#cad-nilai").value);
+  const alasan = $("#cad-alasan").value.trim();
+  const k = cad.kantor.find((x) => x.kantor === kantor);
+  if (!k || nilai === null || alasan.length < 5) return;
+  const label = `${NAMA_BULAN[cad.bulan - 1]} ${cad.tahun}`;
+  if (!(await konfirmasi(`AKUMULASI CAD ${kantor} ${label}: ${rupiah(k.akumulasi)} → ${rupiah(Number(nilai))}?\n` +
+                         "Berlaku seketika dan diumumkan ke grup."))) return;
+  cadKirim = true; cekFormCad();
+  try {
+    const hasil = await api("cad/ajukan", { method: "POST", body: JSON.stringify({
+      kantor, bulan: cad.bulan, tahun: cad.tahun, nilai, alasan }) });
+    notify("success");
+    toast(hasil.message || "Revisi disimpan.");
+    $("#cad-nilai").value = ""; $("#cad-alasan").value = "";
+    await muatCad();
+  } catch (e) {
+    if (!fatal) { notify("error"); toast("Gagal: " + e.message); }
+  } finally {
+    cadKirim = false; cekFormCad();
+  }
+}
+
+async function batalCad(id) {
+  if (!(await konfirmasi(`Batalkan revisi #${id}? Akumulasi kembali ke perhitungan sebelumnya.`))) return;
+  try {
+    const hasil = await api("cad/batal", { method: "POST", body: JSON.stringify({ id }) });
+    notify("success");
+    toast(hasil.message || "Revisi dibatalkan.");
+    await muatCad();
+  } catch (e) {
+    if (!fatal) { notify("error"); toast("Gagal: " + e.message); }
+  }
+}
+
 /* ── Muat data ───────────────────────────────────────────────────────── */
 async function muat() {
   if (fatal) return;
@@ -638,9 +852,10 @@ $$('.tabs [data-tab]').forEach((b) => b.addEventListener("click", () => {
   buzz();
   tab = b.dataset.tab;
   $$('.tabs [data-tab]').forEach((x) => x.setAttribute("aria-selected", String(x === b)));
-  ["status", "run", "logs"].forEach((t) => { $("#tab-" + t).hidden = t !== tab; });
+  ["status", "run", "cad", "logs"].forEach((t) => { $("#tab-" + t).hidden = t !== tab; });
   syncMainButton();
   if (tab === "logs") muatLog();
+  if (tab === "cad") muatCad();
 }));
 
 $$('[data-grp]').forEach((b) => b.addEventListener("click", () => {
@@ -679,6 +894,14 @@ $("#log-auto").addEventListener("click", (e) => {
 
 $("#rep-run").addEventListener("click", () => { buzz(); jenisLaporan = "rekap"; jalankan("report", false); });
 $("#rep-fin").addEventListener("click", () => { buzz(); jenisLaporan = "keuangan"; jalankan("report", false); });
+
+["cad-bulan", "cad-tahun"].forEach((id) => $("#" + id).addEventListener("change", muatCad));
+["cad-kantor", "cad-nilai", "cad-alasan"].forEach((id) => $("#" + id).addEventListener("input", () => {
+  cekFormCad();
+  if (id === "cad-kantor")
+    $$("#cad-tabel tr[data-k]").forEach((x) => x.classList.toggle("pilih", x.dataset.k === $("#cad-kantor").value));
+}));
+$("#cad-kirim").addEventListener("click", () => { buzz(); kirimCad(); });
 
 if (tg && tg.MainButton) tg.MainButton.onClick(() => jalankan(job, false));
 
