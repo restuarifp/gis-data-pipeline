@@ -70,6 +70,22 @@ docker compose down
 docker compose down -v
 ```
 
+## Tests
+
+`tests/run.sh` runs the regression suite in Docker on an isolated compose project
+(`gdp-test`, tmpfs PostGIS) — never against the real stack. `tests/run.sh unit` is
+seconds and needs no DB; `tests/run.sh` (all) also runs the end-to-end test:
+fixture workbooks → `excel_loader` → Postgres → `dbt run` → both report queries →
+filled xlsx. Expected outputs are golden files in `tests/golden/` (recap texts,
+report cells, every raw table / dbt view's columns+types in
+`integration/schema.json`, view contents, report query results).
+
+- **Refactor or DB rework:** the suite must pass with `tests/golden` unchanged.
+- **Intended output change:** `tests/run.sh all --update-golden`, review
+  `git diff tests/golden`, commit it with the code.
+- New loader problem type, report column, dbt model or office → add a fixture
+  case / assertion in the matching test file. See `tests/README.md`.
+
 ## Architecture
 
 ### Data flow

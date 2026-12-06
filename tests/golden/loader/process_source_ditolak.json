@@ -1,0 +1,129 @@
+{
+ "file_rusak": {
+  "error": "1 masalah — data kantor ini tidak dimuat",
+  "kantor": "A1",
+  "masalah": [
+   {
+    "detail": "File is not a zip file",
+    "file": "finance.xlsx",
+    "galat": true,
+    "jenis": "file_rusak"
+   }
+  ],
+  "ok": false,
+  "sumber": "/Kantor/A1/Finance",
+  "tabel": []
+ },
+ "folder_gagal": {
+  "error": "1 masalah — data kantor ini tidak dimuat",
+  "kantor": "A1",
+  "masalah": [
+   {
+    "detail": "404 Not Found: /Kantor/A1/Finance",
+    "galat": true,
+    "jenis": "folder_gagal",
+    "sistem": true
+   }
+  ],
+  "ok": false,
+  "sumber": "/Kantor/A1/Finance",
+  "tabel": []
+ },
+ "folder_kosong": {
+  "error": "1 masalah — data kantor ini tidak dimuat",
+  "kantor": "A1",
+  "masalah": [
+   {
+    "galat": true,
+    "jenis": "folder_kosong"
+   }
+  ],
+  "ok": false,
+  "sumber": "/Kantor/A1/Finance",
+  "tabel": []
+ },
+ "isi_salah": {
+  "error": "2 masalah — data kantor ini tidak dimuat",
+  "kantor": "A1",
+  "masalah": [
+   {
+    "file": "finance.xlsx",
+    "galat": true,
+    "jenis": "bukan_angka",
+    "kolom": "DISETOR",
+    "nilai": "-",
+    "sel": "D2",
+    "sheet": "REKAP"
+   },
+   {
+    "file": "finance.xlsx",
+    "galat": true,
+    "jenis": "bukan_angka",
+    "kolom": "DISETOR",
+    "nilai": "-",
+    "sel": "D3",
+    "sheet": "REKAP"
+   },
+   {
+    "file": "finance.xlsx",
+    "galat": false,
+    "jenis": "sheet_tak_dikenal",
+    "sheet": "Petunjuk"
+   }
+  ],
+  "ok": false,
+  "sumber": "/Kantor/A1/Finance",
+  "tabel": []
+ },
+ "sheet_ganda_antar_file": {
+  "error": "2 masalah — data kantor ini tidak dimuat",
+  "kantor": "A1",
+  "masalah": [
+   {
+    "file": "finance.xlsx",
+    "galat": false,
+    "jenis": "sheet_tak_dikenal",
+    "sheet": "Petunjuk"
+   },
+   {
+    "file": "finance (1).xlsx",
+    "galat": false,
+    "jenis": "sheet_tak_dikenal",
+    "sheet": "Petunjuk"
+   },
+   {
+    "detail": "finance.xlsx",
+    "file": "finance (1).xlsx",
+    "galat": true,
+    "jenis": "sheet_ganda_antar_file",
+    "sheet": "REKAP"
+   },
+   {
+    "detail": "finance.xlsx",
+    "file": "finance (1).xlsx",
+    "galat": true,
+    "jenis": "sheet_ganda_antar_file",
+    "sheet": "RINCIAN"
+   }
+  ],
+  "ok": false,
+  "sumber": "/Kantor/A1/Finance",
+  "tabel": []
+ },
+ "unduh_gagal": {
+  "error": "1 masalah — data kantor ini tidak dimuat",
+  "kantor": "A1",
+  "masalah": [
+   {
+    "detail": "423 Locked",
+    "file": "finance.xlsx",
+    "galat": true,
+    "jenis": "unduh_gagal",
+    "sistem": true
+   }
+  ],
+  "ok": false,
+  "sumber": "/Kantor/A1/Finance",
+  "tabel": []
+ }
+}

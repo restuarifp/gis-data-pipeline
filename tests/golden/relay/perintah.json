@@ -1,0 +1,177 @@
+{
+ "bukan_perintah": {
+  "control_post": [],
+  "telegram": []
+ },
+ "dbt_select": {
+  "control_post": [
+   {
+    "json": {
+     "select": "mart_capil+"
+    },
+    "url": "http://dbt-runner:8080/run"
+   }
+  ],
+  "telegram": [
+   {
+    "chat": -1001,
+    "reply_to": 10,
+    "text": "▶️ <b>dbt</b> dimulai.\n<code>--select mart_capil+</code>"
+   }
+  ]
+ },
+ "dm_anggota_grup_app": {
+  "control_post": [],
+  "telegram": [
+   {
+    "chat": 77,
+    "reply_to": 10,
+    "text": "⚠️ Mini App belum aktif. Set <code>MINI_APP_URL</code> (URL HTTPS publik yang meneruskan ke <code>/app</code> di relay ini) lalu <code>docker compose up -d notif-relay</code>."
+   }
+  ]
+ },
+ "dm_anggota_grup_sync_ditolak": {
+  "control_post": [],
+  "telegram": []
+ },
+ "dm_operator": {
+  "control_post": [
+   {
+    "json": {
+     "sources": [
+      "A1/Finance"
+     ]
+    },
+    "url": "http://excel-loader:8080/run"
+   }
+  ],
+  "telegram": [
+   {
+    "chat": 42,
+    "reply_to": 10,
+    "text": "▶️ <b>sync keuangan</b> dimulai.\n• A1/Finance"
+   }
+  ]
+ },
+ "grup_lain": {
+  "control_post": [],
+  "telegram": []
+ },
+ "load_lama": {
+  "control_post": [
+   {
+    "json": {
+     "sources": [
+      "A1/Finance"
+     ]
+    },
+    "url": "http://excel-loader:8080/run"
+   }
+  ],
+  "telegram": [
+   {
+    "chat": -1001,
+    "reply_to": 10,
+    "text": "ℹ️ <code>/load</code> sudah diganti <code>/sync keuangan</code>."
+   },
+   {
+    "chat": -1001,
+    "reply_to": 10,
+    "text": "▶️ <b>sync keuangan</b> dimulai.\n• A1/Finance"
+   }
+  ]
+ },
+ "orang_asing": {
+  "control_post": [],
+  "telegram": []
+ },
+ "split_lama": {
+  "control_post": [
+   {
+    "json": {},
+    "url": "http://excel-loader:8080/run"
+   }
+  ],
+  "telegram": [
+   {
+    "chat": -1001,
+    "reply_to": 10,
+    "text": "ℹ️ <code>/split</code> sudah diganti <code>/sync keuangan</code>."
+   },
+   {
+    "chat": -1001,
+    "reply_to": 10,
+    "text": "▶️ <b>sync keuangan</b> dimulai."
+   }
+  ]
+ },
+ "sync_capil": {
+  "control_post": [
+   {
+    "json": {
+     "sources": [
+      "C3"
+     ]
+    },
+    "url": "http://capil-loader:8080/run"
+   }
+  ],
+  "telegram": [
+   {
+    "chat": -1001,
+    "reply_to": 10,
+    "text": "▶️ <b>sync capil</b> dimulai.\n• C3"
+   }
+  ]
+ },
+ "sync_data_salah": {
+  "control_post": [],
+  "telegram": [
+   {
+    "chat": -1001,
+    "reply_to": 10,
+    "text": "Data <code>absen</code> tidak dikenal.\n\n<b>/sync — muat file Excel kantor ke database</b>\nPilih datanya dulu:\n• <code>/sync keuangan</code> — <code>finance.xlsx</code> (sheet REKAP & RINCIAN) semua kantor\n• <code>/sync capil</code> — <code>data.xlsx</code> (data capil) semua kantor\nTambahkan kode kantor untuk memuat sebagian saja, mis. <code>/sync keuangan A1 B2</code> atau <code>/sync capil C3</code>.\n<i>File yang tidak berubah dilewati. Hasilnya — kantor yang masuk, yang ditolak, dan sel yang perlu diperbaiki — dikirim ke grup.</i>"
+   }
+  ]
+ },
+ "sync_keuangan_sebagian": {
+  "control_post": [
+   {
+    "json": {
+     "sources": [
+      "A1/Finance",
+      "B2/Finance"
+     ]
+    },
+    "url": "http://excel-loader:8080/run"
+   }
+  ],
+  "telegram": [
+   {
+    "chat": -1001,
+    "reply_to": 10,
+    "text": "▶️ <b>sync keuangan</b> dimulai.\n• A1/Finance\n• B2/Finance"
+   }
+  ]
+ },
+ "sync_tanpa_argumen": {
+  "control_post": [],
+  "telegram": [
+   {
+    "chat": -1001,
+    "reply_to": 10,
+    "text": "<b>/sync — muat file Excel kantor ke database</b>\nPilih datanya dulu:\n• <code>/sync keuangan</code> — <code>finance.xlsx</code> (sheet REKAP & RINCIAN) semua kantor\n• <code>/sync capil</code> — <code>data.xlsx</code> (data capil) semua kantor\nTambahkan kode kantor untuk memuat sebagian saja, mis. <code>/sync keuangan A1 B2</code> atau <code>/sync capil C3</code>.\n<i>File yang tidak berubah dilewati. Hasilnya — kantor yang masuk, yang ditolak, dan sel yang perlu diperbaiki — dikirim ke grup.</i>"
+   }
+  ]
+ },
+ "tak_dikenal": {
+  "control_post": [],
+  "telegram": [
+   {
+    "chat": -1001,
+    "reply_to": 10,
+    "text": "Perintah tidak dikenal: <code>/hapus</code>\n\n<b>Perintah yang tersedia</b>\n/laporan — kirim Rekap Bulanan (.xlsx) untuk bulan lalu\n/laporan <i>8-2026</i> — rekap bulan tertentu (MM-YYYY)\n/keuangan [<i>8-2026</i>] — kirim Laporan Keuangan (.xlsx) bulan lalu / bulan tertentu\n/status — job sedang jalan atau tidak, plus hasil run terakhir\n/logs [keuangan|capil|dbt] — ekor log run terakhir\n/app — buka Panel Pipeline (Mini App): status, tombol jalankan, log\n/id — tampilkan user id Anda (untuk didaftarkan ke TELEGRAM_DM_USER_IDS)\n/help — pesan ini"
+   }
+  ]
+ }
+}

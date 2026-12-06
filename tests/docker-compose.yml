@@ -1,0 +1,34 @@
+# Isolated test stack — its own project name, network and a tmpfs database.
+# Never touches the real postgres-db / gisnet. Use tests/run.sh.
+name: gdp-test
+
+services:
+  test-db:
+    image: postgis/postgis:latest     # same image as the real stack
+    environment:
+      POSTGRES_DB: capil_db           # dbt sources.yml pins this name
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password123
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d capil_db"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  tests:
+    build:
+      context: ..
+      dockerfile: Dockerfile.test
+    user: "${TEST_UID_GID:-1000:1000}"
+    volumes:
+      - ..:/repo
+    environment:
+      TEST_DB_HOST: test-db
+      UPDATE_GOLDEN: ${UPDATE_GOLDEN:-}
+      # templates use Excel extensions openpyxl can't keep (data bars) — known, harmless
+      PYTHONWARNINGS: "ignore::UserWarning:openpyxl.worksheet._reader"
+    depends_on:
+      test-db:
+        condition: service_healthy

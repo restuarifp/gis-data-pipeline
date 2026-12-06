@@ -1,0 +1,11 @@
+{
+ "-": "kosongkan sel atau isi <code>0</code>",
+ "1,234,567": "tulis tanpa koma: <code>1234567</code>",
+ "1,5": "pakai titik untuk desimal: <code>1.5</code>",
+ "1.234.567": "tulis tanpa titik: <code>1234567</code>",
+ "12 345": "hapus spasi, tulis <code>12345</code>",
+ "Rp 1.000.000": "hapus \"Rp\" dan titik, tulis <code>1000000</code>",
+ "Rp. abc": "hapus \"Rp\", isi angka saja",
+ "abc": "isi dengan angka saja (tanpa huruf, titik ribuan, atau \"Rp\")",
+ "—": "kosongkan sel atau isi <code>0</code>"
+}

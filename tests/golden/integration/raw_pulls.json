@@ -1,0 +1,369 @@
+{
+ "raw_a1": [
+  {
+   "baris": 10,
+   "ditarik": "2026-08-03T03:05:00+00:00",
+   "file": [
+    "/Kantor/A1/data.xlsx"
+   ],
+   "gen": 1,
+   "loader": [
+    "excel-loader"
+   ],
+   "sha256": [
+    "3b5189f16d986e2f531d1479ed1bb761582eb34dc08c8f715977cffa37dbdd8e"
+   ]
+  },
+  {
+   "baris": 11,
+   "ditarik": "2026-08-29T01:05:00+00:00",
+   "file": [
+    "/Kantor/A1/data.xlsx"
+   ],
+   "gen": 2,
+   "loader": [
+    "excel-loader"
+   ],
+   "sha256": [
+    "d7ea2ddef8cb87856732ccd66e6b9ff9dfa92cb8321612a1f54595d4ecd50483"
+   ]
+  },
+  {
+   "baris": 12,
+   "ditarik": "2026-09-29T08:05:00+00:00",
+   "file": [
+    "/Kantor/A1/data.xlsx"
+   ],
+   "gen": 3,
+   "loader": [
+    "excel-loader"
+   ],
+   "sha256": [
+    "3812a1900d2247394259be7ec689a22ad4088553eb2b4240dacd4cdc6b5df7c1"
+   ]
+  }
+ ],
+ "raw_a2": [],
+ "raw_a3": [],
+ "raw_b1": [],
+ "raw_b2": [],
+ "raw_b3": [],
+ "raw_b4": [],
+ "raw_b5": [],
+ "raw_c1": [
+  {
+   "baris": 11,
+   "ditarik": "2026-08-03T03:05:00+00:00",
+   "file": [
+    "/Kantor/C1/data.xlsx"
+   ],
+   "gen": 1,
+   "loader": [
+    "excel-loader"
+   ],
+   "sha256": [
+    "82b8b0baa4df2239ccb689ca02992b1b963c0998727f7d3b25e1ec983e6cd126"
+   ]
+  },
+  {
+   "baris": 12,
+   "ditarik": "2026-08-29T01:05:00+00:00",
+   "file": [
+    "/Kantor/C1/data.xlsx"
+   ],
+   "gen": 2,
+   "loader": [
+    "excel-loader"
+   ],
+   "sha256": [
+    "be38d9a7e0e23aaecddf47caf597fbcf3da7f6dd8848c613924a1b1f878f7336"
+   ]
+  },
+  {
+   "baris": 13,
+   "ditarik": "2026-10-02T02:00:00+00:00",
+   "file": [
+    "/Kantor/C1/data.xlsx"
+   ],
+   "gen": 3,
+   "loader": [
+    "excel-loader"
+   ],
+   "sha256": [
+    "89d24b7af7d10ec9a4ddf239f0a9075a502d7b2268c377353cde81162c32465a"
+   ]
+  }
+ ],
+ "raw_c2": [],
+ "raw_c3": [],
+ "raw_c4": [],
+ "raw_c5": [],
+ "raw_c6": [],
+ "raw_finance_rekap_a1": [
+  {
+   "baris": 1,
+   "ditarik": "1970-01-01T00:00:00+00:00",
+   "file": [
+    null
+   ],
+   "gen": 0,
+   "loader": [
+    null
+   ],
+   "sha256": [
+    null
+   ]
+  },
+  {
+   "baris": 11,
+   "ditarik": "2026-08-03T03:00:00+00:00",
+   "file": [
+    "/Kantor/A1/Finance/finance.xlsx"
+   ],
+   "gen": 1,
+   "loader": [
+    "excel-loader"
+   ],
+   "sha256": [
+    "f88a2b62afe7a1769ba66721da96a658ec10a645d5041c61aca99da414b514b2"
+   ]
+  },
+  {
+   "baris": 11,
+   "ditarik": "2026-08-29T01:00:00+00:00",
+   "file": [
+    "/Kantor/A1/Finance/finance.xlsx"
+   ],
+   "gen": 2,
+   "loader": [
+    "excel-loader"
+   ],
+   "sha256": [
+    "074d20e1d2bc88eb9d44edfc858ab7fe96a662ca9f583af773ed877ac7fadb01"
+   ]
+  },
+  {
+   "baris": 11,
+   "ditarik": "2026-09-29T08:00:00+00:00",
+   "file": [
+    "/Kantor/A1/Finance/finance.xlsx"
+   ],
+   "gen": 3,
+   "loader": [
+    "excel-loader"
+   ],
+   "sha256": [
+    "9f2bff5b17f246f7a3a4015e945b2f3f6186ab32d94d2be9bf331bb64eefb34c"
+   ]
+  }
+ ],
+ "raw_finance_rekap_b2": [
+  {
+   "baris": 12,
+   "ditarik": "2026-09-29T08:01:00+00:00",
+   "file": [
+    "/Kantor/B2/Finance/finance.xlsx",
+    null
+   ],
+   "gen": 1,
+   "loader": [
+    "excel-loader",
+    null
+   ],
+   "sha256": [
+    "ac95c56cba4a848f4794656cb884236e59f3313456e0dcc2deaf234d2826d2a7",
+    null
+   ]
+  },
+  {
+   "baris": 11,
+   "ditarik": "2026-09-30T03:00:00+00:00",
+   "file": [
+    "/Kantor/B2/Finance/finance.xlsx"
+   ],
+   "gen": 2,
+   "loader": [
+    "excel-loader"
+   ],
+   "sha256": [
+    "ac95c56cba4a848f4794656cb884236e59f3313456e0dcc2deaf234d2826d2a7"
+   ]
+  }
+ ],
+ "raw_finance_rekap_c1": [
+  {
+   "baris": 1,
+   "ditarik": "1970-01-01T00:00:00+00:00",
+   "file": [
+    null
+   ],
+   "gen": 0,
+   "loader": [
+    null
+   ],
+   "sha256": [
+    null
+   ]
+  },
+  {
+   "baris": 11,
+   "ditarik": "2026-08-03T03:00:00+00:00",
+   "file": [
+    "/Kantor/C1/Finance/finance.xlsx"
+   ],
+   "gen": 1,
+   "loader": [
+    "excel-loader"
+   ],
+   "sha256": [
+    "811e9cdb1b2743f7b64876251a80b1f6aadd205ac28a76e7f80f12b9ec95d5d9"
+   ]
+  },
+  {
+   "baris": 11,
+   "ditarik": "2026-08-29T01:00:00+00:00",
+   "file": [
+    "/Kantor/C1/Finance/finance.xlsx"
+   ],
+   "gen": 2,
+   "loader": [
+    "excel-loader"
+   ],
+   "sha256": [
+    "ad15c68b18cea3ee0433712eeec8a60f1856b655f0c3bd6e5d451e81a1713f02"
+   ]
+  },
+  {
+   "baris": 11,
+   "ditarik": "2026-09-04T12:48:00+00:00",
+   "file": [
+    "/Kantor/C1/Finance/finance.xlsx"
+   ],
+   "gen": 3,
+   "loader": [
+    "excel-loader"
+   ],
+   "sha256": [
+    "093fb723992a7ae529af25824ea03cd1d38b39974974e5364803395ca3ee2b73"
+   ]
+  }
+ ],
+ "raw_finance_rincian_a1": [
+  {
+   "baris": 3,
+   "ditarik": "2026-08-03T03:00:00+00:00",
+   "file": [
+    "/Kantor/A1/Finance/finance.xlsx"
+   ],
+   "gen": 1,
+   "loader": [
+    "excel-loader"
+   ],
+   "sha256": [
+    "926dd1f2ff29acbf1020560bc9466e7017000a3d8169d5aeb4624fc632d85912"
+   ]
+  },
+  {
+   "baris": 3,
+   "ditarik": "2026-08-29T01:00:00+00:00",
+   "file": [
+    "/Kantor/A1/Finance/finance.xlsx"
+   ],
+   "gen": 2,
+   "loader": [
+    "excel-loader"
+   ],
+   "sha256": [
+    "226750031b12923cdc9339eb3d4e5340e7a7a7f023c19796199261895bfb5384"
+   ]
+  },
+  {
+   "baris": 3,
+   "ditarik": "2026-09-29T08:00:00+00:00",
+   "file": [
+    "/Kantor/A1/Finance/finance.xlsx"
+   ],
+   "gen": 3,
+   "loader": [
+    "excel-loader"
+   ],
+   "sha256": [
+    "209a1ddb767f2045ffe302cb9d97b308c032aff87554f8d8f147a1e018f214ac"
+   ]
+  }
+ ],
+ "raw_finance_rincian_b2": [
+  {
+   "baris": 3,
+   "ditarik": "2026-09-29T08:01:00+00:00",
+   "file": [
+    "/Kantor/B2/Finance/finance.xlsx"
+   ],
+   "gen": 1,
+   "loader": [
+    "excel-loader"
+   ],
+   "sha256": [
+    "209a1ddb767f2045ffe302cb9d97b308c032aff87554f8d8f147a1e018f214ac"
+   ]
+  },
+  {
+   "baris": 3,
+   "ditarik": "2026-09-30T03:00:00+00:00",
+   "file": [
+    "/Kantor/B2/Finance/finance.xlsx"
+   ],
+   "gen": 2,
+   "loader": [
+    "excel-loader"
+   ],
+   "sha256": [
+    "209a1ddb767f2045ffe302cb9d97b308c032aff87554f8d8f147a1e018f214ac"
+   ]
+  }
+ ],
+ "raw_finance_rincian_c1": [
+  {
+   "baris": 3,
+   "ditarik": "2026-08-03T03:00:00+00:00",
+   "file": [
+    "/Kantor/C1/Finance/finance.xlsx"
+   ],
+   "gen": 1,
+   "loader": [
+    "excel-loader"
+   ],
+   "sha256": [
+    "926dd1f2ff29acbf1020560bc9466e7017000a3d8169d5aeb4624fc632d85912"
+   ]
+  },
+  {
+   "baris": 3,
+   "ditarik": "2026-08-29T01:00:00+00:00",
+   "file": [
+    "/Kantor/C1/Finance/finance.xlsx"
+   ],
+   "gen": 2,
+   "loader": [
+    "excel-loader"
+   ],
+   "sha256": [
+    "226750031b12923cdc9339eb3d4e5340e7a7a7f023c19796199261895bfb5384"
+   ]
+  },
+  {
+   "baris": 3,
+   "ditarik": "2026-09-04T12:48:00+00:00",
+   "file": [
+    "/Kantor/C1/Finance/finance.xlsx"
+   ],
+   "gen": 3,
+   "loader": [
+    "excel-loader"
+   ],
+   "sha256": [
+    "50f7ccb80ac8a85fbe6d8b03c7516c6b1675353470656608f558ad05751b0883"
+   ]
+  }
+ ]
+}

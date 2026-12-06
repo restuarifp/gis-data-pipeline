@@ -1,0 +1,165 @@
+{
+ "baris": {
+  "REKAP": [
+   {
+    "DIKELOLA_KANWIL": "Decimal(797500)",
+    "DISETOR": "Decimal(2392500.5)",
+    "JENIS": "NOMINAL FI",
+    "PEMBULATAN_SETOR": "Decimal(2392000)",
+    "TOTAL_100_PERSEN": "Decimal(3190000)"
+   },
+   {
+    "DIKELOLA_KANWIL": "Decimal(797750)",
+    "DISETOR": "Decimal(2393250.5)",
+    "JENIS": "NOMINAL ZF",
+    "PEMBULATAN_SETOR": "Decimal(2393000)",
+    "TOTAL_100_PERSEN": "Decimal(3191000)"
+   },
+   {
+    "DIKELOLA_KANWIL": "Decimal(798000)",
+    "DISETOR": "Decimal(2394000.5)",
+    "JENIS": "NOMINAL AQQ",
+    "PEMBULATAN_SETOR": "Decimal(2394000)",
+    "TOTAL_100_PERSEN": "Decimal(3192000)"
+   },
+   {
+    "DIKELOLA_KANWIL": "Decimal(798250)",
+    "DISETOR": "Decimal(2394750.5)",
+    "JENIS": "NOMINAL FDY",
+    "PEMBULATAN_SETOR": "Decimal(2395000)",
+    "TOTAL_100_PERSEN": "Decimal(3193000)"
+   },
+   {
+    "DIKELOLA_KANWIL": "Decimal(798500)",
+    "DISETOR": "Decimal(2395500.5)",
+    "JENIS": "NOMINAL IFQ",
+    "PEMBULATAN_SETOR": "Decimal(2396000)",
+    "TOTAL_100_PERSEN": "Decimal(3194000)"
+   },
+   {
+    "DIKELOLA_KANWIL": "Decimal(798750)",
+    "DISETOR": "Decimal(2396250.5)",
+    "JENIS": "NOMINAL LQT",
+    "PEMBULATAN_SETOR": "Decimal(2396000)",
+    "TOTAL_100_PERSEN": "Decimal(3195000)"
+   },
+   {
+    "DIKELOLA_KANWIL": "Decimal(799000)",
+    "DISETOR": "Decimal(2397000.5)",
+    "JENIS": "NOMINAL SDQ",
+    "PEMBULATAN_SETOR": "Decimal(2397000)",
+    "TOTAL_100_PERSEN": "Decimal(3196000)"
+   },
+   {
+    "DIKELOLA_KANWIL": "Decimal(799250)",
+    "DISETOR": "Decimal(2397750.5)",
+    "JENIS": "NOMINAL SNK",
+    "PEMBULATAN_SETOR": "Decimal(2398000)",
+    "TOTAL_100_PERSEN": "Decimal(3197000)"
+   },
+   {
+    "DIKELOLA_KANWIL": "Decimal(799500)",
+    "DISETOR": "Decimal(2398500.5)",
+    "JENIS": "NOMINAL TDY",
+    "PEMBULATAN_SETOR": "Decimal(2398000)",
+    "TOTAL_100_PERSEN": "Decimal(3198000)"
+   },
+   {
+    "DIKELOLA_KANWIL": "Decimal(799750)",
+    "DISETOR": "Decimal(2399250.5)",
+    "JENIS": "NOMINAL ZKT",
+    "PEMBULATAN_SETOR": "Decimal(2399000)",
+    "TOTAL_100_PERSEN": "Decimal(3199000)"
+   },
+   {
+    "DIKELOLA_KANWIL": null,
+    "DISETOR": "Decimal(31900.25)",
+    "JENIS": "CAD ",
+    "PEMBULATAN_SETOR": "Decimal(30000)",
+    "TOTAL_100_PERSEN": null
+   }
+  ],
+  "RINCIAN": [
+   {
+    "INSTANSI": "INST-A",
+    "NOMINAL_AQQ": "Decimal(120000)",
+    "NOMINAL_FDY": "Decimal(130000)",
+    "NOMINAL_FI": "Decimal(100000)",
+    "NOMINAL_IFQ": "Decimal(140000)",
+    "NOMINAL_LQT": "Decimal(150000)",
+    "NOMINAL_SDQ": "Decimal(160000)",
+    "NOMINAL_SNK": "Decimal(170000)",
+    "NOMINAL_TDY": "Decimal(180000)",
+    "NOMINAL_ZF": "Decimal(110000)",
+    "NOMINAL_ZKT": "Decimal(190000)",
+    "TUNAI_AQQ": "Decimal(12)",
+    "TUNAI_FDY": "Decimal(13)",
+    "TUNAI_FI": "Decimal(10)",
+    "TUNAI_IFQ": "Decimal(14)",
+    "TUNAI_LQT": "Decimal(15)",
+    "TUNAI_SDQ": "Decimal(16)",
+    "TUNAI_SNK": "Decimal(17)",
+    "TUNAI_TDY": "Decimal(18)",
+    "TUNAI_ZF": "Decimal(11)",
+    "TUNAI_ZKT": "Decimal(19)"
+   },
+   {
+    "INSTANSI": "INST-B",
+    "NOMINAL_AQQ": "Decimal(150000)",
+    "NOMINAL_FDY": "Decimal(170000)",
+    "NOMINAL_FI": "Decimal(110000)",
+    "NOMINAL_IFQ": "Decimal(190000)",
+    "NOMINAL_LQT": "Decimal(210000)",
+    "NOMINAL_SDQ": "Decimal(230000)",
+    "NOMINAL_SNK": "Decimal(250000)",
+    "NOMINAL_TDY": "Decimal(270000)",
+    "NOMINAL_ZF": "Decimal(130000)",
+    "NOMINAL_ZKT": "Decimal(290000)",
+    "TUNAI_AQQ": "Decimal(15)",
+    "TUNAI_FDY": "Decimal(17)",
+    "TUNAI_FI": "Decimal(11)",
+    "TUNAI_IFQ": "Decimal(19)",
+    "TUNAI_LQT": "Decimal(21)",
+    "TUNAI_SDQ": "Decimal(23)",
+    "TUNAI_SNK": "Decimal(25)",
+    "TUNAI_TDY": "Decimal(27)",
+    "TUNAI_ZF": "Decimal(13)",
+    "TUNAI_ZKT": "Decimal(29)"
+   },
+   {
+    "INSTANSI": "KPJ1",
+    "NOMINAL_AQQ": "Decimal(180000)",
+    "NOMINAL_FDY": "Decimal(210000)",
+    "NOMINAL_FI": "Decimal(120000)",
+    "NOMINAL_IFQ": "Decimal(240000)",
+    "NOMINAL_LQT": "Decimal(270000)",
+    "NOMINAL_SDQ": "Decimal(300000)",
+    "NOMINAL_SNK": "Decimal(330000)",
+    "NOMINAL_TDY": "Decimal(360000)",
+    "NOMINAL_ZF": "Decimal(150000)",
+    "NOMINAL_ZKT": "Decimal(390000)",
+    "TUNAI_AQQ": "Decimal(18)",
+    "TUNAI_FDY": "Decimal(21)",
+    "TUNAI_FI": "Decimal(12)",
+    "TUNAI_IFQ": "Decimal(24)",
+    "TUNAI_LQT": "Decimal(27)",
+    "TUNAI_SDQ": "Decimal(30)",
+    "TUNAI_SNK": "Decimal(33)",
+    "TUNAI_TDY": "Decimal(36)",
+    "TUNAI_ZF": "Decimal(15)",
+    "TUNAI_ZKT": "Decimal(39)"
+   }
+  ]
+ },
+ "masalah": [
+  {
+   "galat": false,
+   "jenis": "sheet_tak_dikenal",
+   "sheet": "Petunjuk"
+  }
+ ],
+ "sidik": {
+  "REKAP": "c8234dac8397ba25e1d508204ca495a2d99cc8b141b31d4a98e7c1e563916846",
+  "RINCIAN": "209a1ddb767f2045ffe302cb9d97b308c032aff87554f8d8f147a1e018f214ac"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "error": "1 masalah — data kantor ini tidak dimuat",
+ "kantor": "A1",
+ "masalah": [
+  {
+   "detail": "Data.xlsx.bak.xlsx, absen.xlsx",
+   "file": "data.xlsx",
+   "galat": true,
+   "jenis": "file_hilang"
+  }
+ ],
+ "ok": false,
+ "sumber": "/Kantor/A1",
+ "tabel": []
+}
